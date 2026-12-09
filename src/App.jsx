@@ -6,12 +6,15 @@ import "./typography.css";
 import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Events from "./pages/Events.jsx";
+import EventSetup from "./components/EventSetup.jsx";
 
 function App() {
   const [events, setEvents] = useState(() => {
     const storedEvents = localStorage.getItem("events");
     if (storedEvents) {
       return JSON.parse(storedEvents);
+    } else {
+      return [];
     }
   });
 
@@ -28,7 +31,8 @@ function App() {
           path="/events"
           element={<Events setEvents={setEvents} events={events} />}
         />
-        <Route path="/events/:id" element={<EventPage />} />
+        <Route path="/events/setup" element={<EventSetup setEvents={setEvents} events={events} />} />
+        <Route path="/events/:eventId" element={<EventPage events={events} setEvents={setEvents} />} />
       </Routes>
     </Router>
   );

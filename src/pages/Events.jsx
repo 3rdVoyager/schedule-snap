@@ -1,20 +1,13 @@
-import { useNavigate, Link } from "react-router";
+import { Link } from "react-router";
 import "../Events.css";
 
-function Events({ setEvents, events }) {
-  const navigate = useNavigate();
-
-  function createEvent() {
-    const newEvent = { id: Date.now() };
-    setEvents((currentEvents) => [...currentEvents, newEvent]);
-    navigate(`/events/${newEvent.id}`);
-  }
+function Events({events}) {
 
   return (
     <main className="events-page">
-      <button onClick={createEvent} className="button button-primary">
+      <Link to="/events/setup" className="button button-primary">
         Create an event
-      </button>
+      </Link>
       {events.length > 0 && (
         <section className="saved-events">
           <h2>Your events</h2>
