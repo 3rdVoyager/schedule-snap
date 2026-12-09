@@ -1,14 +1,45 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    font-family: system-ui, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+main {
+    margin: 0;
+    padding: 1rem;
 }
 
 button {
-  cursor: pointer;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 10px;
-  background-color: #007bff;
-  color: #fff;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--color-primary);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--color-primary-dark);
+}
+
+.button-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--color-primary-dark);
+    color: white;
 }

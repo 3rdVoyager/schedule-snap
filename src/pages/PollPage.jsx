@@ -6,7 +6,7 @@ function PollPage() {
 
   return (
     <>
-      <Link to="/">Back to Home</Link>
+      <Link to="/polls">All Polls</Link>
       <h1>Poll {id}</h1>
       <SchedulingGrid></SchedulingGrid>
     </>

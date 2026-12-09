@@ -1,31 +1,38 @@
 .scheduling-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 1rem;
 }
 
 .scheduling-day {
-    border: 1px solid #ccc;
-    text-align: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.scheduling-day h2 {
+  margin: 0;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1rem;
 }
 
 .scheduling-block {
-    display: block;
-    height: 50px;
-    width: 100%;
-    border: 1px solid #cccccc;
-    border-right: none;
-    border-left: none;
-    background-color: #ffffff;
-    padding: 10px;
-    text-align: center;
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8rem;
 }
 
-.scheduling-block:hover {
-    background-color: #266a7a;
-    cursor: pointer;
-}
-
+.scheduling-block:hover,
 .scheduling-block.selected {
-    background-color: #266a7a;
-    color: #ffffff;
+  background: var(--color-primary);
+  color: white;
 }

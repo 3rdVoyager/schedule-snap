@@ -1,28 +1,84 @@
 import { useNavigate, Link } from "react-router";
 import "../Home.css";
-import Header from "../components/Header";
 
-function Home({ setPolls, polls }) {
-  const navigate = useNavigate();
-
-  function createPoll() {
-    const newPoll = { id: Date.now() };
-    setPolls((currentPolls) => [...currentPolls, newPoll]);
-    navigate(`/polls/${newPoll.id}`);
-  }
+function Home() {
 
   return (
     <>
-      <button onClick={createPoll}>Create Poll</button>
+      <main className="page-main">
+        <section className="hero" id="hero">
+          <div className="hero-content">
+            <h1>
+              <span className="text-primary">Schedule</span>
+              <span className="text-accent">Snap</span>
+            </h1>
+            <p className="lead">
+              Find the best possible time for your group to meet — with
+              scheduling windows, custom availability, and ranked
+              recommendations in seconds.
+            </p>
+            <div className="site-buttons">
+              <Link
+                to="/polls"
+                className="button button-primary"
+              >
+                Create an event
+              </Link>
+            </div>
+          </div>
+          <figure className="screenshot-frame">
+            <div className="screenshot-placeholder" aria-hidden="true">
+              Screenshot — Manage view with recommendations
+            </div>
+            <figcaption>
+              Organizer dashboard showing ranked time recommendations.
+            </figcaption>
+          </figure>
+        </section>
 
-      <h2>{polls.length > 0 && "Existing Polls"}</h2>
-      <ul>
-        {polls.map((poll) => (
-          <li key={poll.id}>
-            <Link to={`/polls/${poll.id}`}>Poll {poll.id}</Link>
-          </li>
-        ))}
-      </ul>
+        <section className="content-section">
+          <h2>See it in the product</h2>
+          <p className="section-intro">
+            Create, respond, and decide — one link-based flow for every group
+            meeting.
+          </p>
+          <div className="screenshot-row">
+            <figure className="screenshot-frame">
+              <div className="screenshot-placeholder" aria-hidden="true">
+                Screenshot — Create event &amp; windows
+              </div>
+              <figcaption>Create — scheduling windows</figcaption>
+            </figure>
+            <figure className="screenshot-frame">
+              <div className="screenshot-placeholder" aria-hidden="true">
+                Screenshot — Respond with preferences
+              </div>
+              <figcaption>Respond — availability &amp; ranking</figcaption>
+            </figure>
+            <figure className="screenshot-frame">
+              <div className="screenshot-placeholder" aria-hidden="true">
+                Screenshot — Recommendations &amp; results
+              </div>
+              <figcaption>Decide — ranked recommendations</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="content-section cta-section">
+          <h2>Ready to stop guessing meeting times?</h2>
+          <p className="section-intro">
+            Create an event in minutes — no accounts, free, and open source.
+          </p>
+          <div className="site-buttons">
+            <Link
+              to="/polls"
+              className="button button-primary"
+            >
+              Create an event
+            </Link>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

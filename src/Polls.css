@@ -1,0 +1,28 @@
+.polls-page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.polls-page > .button {
+  margin-bottom: 1.5rem;
+}
+
+.saved-polls {
+  margin-top: 1.5rem;
+}
+
+.saved-polls ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-polls li {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}

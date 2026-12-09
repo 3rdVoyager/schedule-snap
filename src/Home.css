@@ -1,0 +1,102 @@
+.page-main {
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 3rem;
+  min-height: 34rem;
+  padding: 3rem 0 4rem;
+}
+
+.hero-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero h1 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+
+.hero .lead {
+  max-width: 34rem;
+  font-size: 1.2rem;
+}
+
+.site-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.content-section {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.screenshot-frame {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  margin: 0;
+  overflow: hidden;
+}
+
+.screenshot-placeholder {
+  display: grid;
+  min-height: 15rem;
+  place-items: center;
+  padding: 2rem;
+  background: var(--background-gradient);
+  color: var(--color-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.hero .screenshot-placeholder {
+  min-height: 22rem;
+}
+
+.screenshot-frame figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.screenshot-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.screenshot-row .screenshot-placeholder {
+  min-height: 12rem;
+}
+
+.cta-section {
+  text-align: center;
+}
+
+.cta-section .site-buttons {
+  justify-content: center;
+}

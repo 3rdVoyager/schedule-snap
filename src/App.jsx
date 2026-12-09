@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 import PollPage from "./pages/PollPage";
-import "./App.css";
+import "./variables.css";
+import "./typography.css";
 import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
 import Header from "./components/Header.jsx";
+import Polls from "./pages/Polls.jsx";
 
 function App() {
   const [polls, setPolls] = useState(() => {
@@ -21,7 +22,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home setPolls={setPolls} polls={polls} />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/polls" element={<Polls setPolls={setPolls} polls={polls} />} />
         <Route path="/polls/:id" element={<PollPage />} />
       </Routes>
     </Router>

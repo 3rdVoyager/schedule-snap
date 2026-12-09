@@ -1,0 +1,21 @@
+:root {
+
+    --brand-color-green: #14B8A6;
+    --brand-color-yellow: #FACC15;
+
+    --color-primary: var(--brand-color-green);
+    --color-primary-hover: #0F9989;
+    --color-primary-light: #ecfffb;
+    --color-primary-dark: #0c7c6e;
+    --color-accent: var(--brand-color-yellow);
+    --color-accent-hover: #dfb40a;
+    --color-accent-light: #fefce8;
+
+    --color-text: #1f2937;
+    --color-muted: #5b6470;
+    --color-background: #f7fbfa;
+    --color-surface: #ffffff;
+    --color-border: #dce7e5;
+    --background-gradient: linear-gradient(135deg, #e5f4f1, #f8fafc);
+    --radius: 1rem;
+}
