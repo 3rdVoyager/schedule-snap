@@ -1,0 +1,31 @@
+.scheduling-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.scheduling-day {
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+.scheduling-block {
+    display: block;
+    height: 50px;
+    width: 100%;
+    border: 1px solid #cccccc;
+    border-right: none;
+    border-left: none;
+    background-color: #ffffff;
+    padding: 10px;
+    text-align: center;
+}
+
+.scheduling-block:hover {
+    background-color: #266a7a;
+    cursor: pointer;
+}
+
+.scheduling-block.selected {
+    background-color: #266a7a;
+    color: #ffffff;
+}
