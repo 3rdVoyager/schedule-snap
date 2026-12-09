@@ -14,8 +14,8 @@ function Header() {
         <Link className="nav-link" to="/">
           Home
         </Link>
-        <Link className="nav-link" to="/polls">
-          Polls
+        <Link className="nav-link" to="/events">
+          Events
         </Link>
       </nav>
     </header>

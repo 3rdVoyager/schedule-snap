@@ -1,11 +1,11 @@
-import { useNavigate, Link } from "react-router";
+import { Link } from "react-router";
 import "../Home.css";
 
 function Home() {
 
   return (
     <>
-      <main className="page-main">
+      <main>
         <section className="hero" id="hero">
           <div className="hero-content">
             <h1>
@@ -19,7 +19,7 @@ function Home() {
             </p>
             <div className="site-buttons">
               <Link
-                to="/polls"
+                to="/events"
                 className="button button-primary"
               >
                 Create an event
@@ -71,7 +71,7 @@ function Home() {
           </p>
           <div className="site-buttons">
             <Link
-              to="/polls"
+              to="/events"
               className="button button-primary"
             >
               Create an event

@@ -1,4 +1,3 @@
-
 function SchedulingBlock({ timeRange }) {
     function handleClick(e) { 
         e.target.classList.toggle("selected");

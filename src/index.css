@@ -12,19 +12,18 @@ body {
     font-family: system-ui, sans-serif;
 }
 
-a {
-    text-decoration: none;
+main {
+    margin: 0 auto;
+    padding: 1.25rem;
 }
 
-main {
-    margin: 0;
-    padding: 1rem;
+a {
+    text-decoration: none;
 }
 
 button {
     padding: 0.7rem 1rem;
     border: 0;
-    border-radius: 0.5rem;
     background: var(--color-primary);
     color: white;
     cursor: pointer;
