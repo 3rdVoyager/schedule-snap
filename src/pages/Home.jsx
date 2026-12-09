@@ -1,4 +1,6 @@
 import { useNavigate, Link } from "react-router";
+import "../Home.css";
+import Header from "../components/Header";
 
 function Home({ setPolls, polls }) {
   const navigate = useNavigate();
@@ -11,7 +13,6 @@ function Home({ setPolls, polls }) {
 
   return (
     <>
-      <h1>Schedule Snap React</h1>
       <button onClick={createPoll}>Create Poll</button>
 
       <h2>{polls.length > 0 && "Existing Polls"}</h2>
