@@ -7,7 +7,10 @@ function Header() {
       <div className="brand">
         <Link to="/">
           <img src="/favicon/logo.png" alt="Schedule Snap Logo" />
-          <h1><span className="text-primary">Schedule</span><span className="text-accent">Snap</span></h1>
+          <h1>
+            <span className="text-primary">Schedule</span>
+            <span className="text-accent">Snap</span>
+          </h1>
         </Link>
       </div>
       <nav className="nav-links">

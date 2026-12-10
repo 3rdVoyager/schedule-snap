@@ -10,14 +10,19 @@ function UserInput({ onSubmit }) {
     }
     onSubmit(name);
     setName("");
-    }
-    
+  }
+
   return (
     <div>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="name">Name</label>
-          <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <input
+            type="text"
+            id="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
         <button type="submit">Submit</button>
       </form>

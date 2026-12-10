@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 import "../Events.css";
 
-function Events({events}) {
-
+function Events({ events }) {
   return (
     <main className="events-page">
       <Link to="/events/setup" className="button button-primary">
