@@ -2,6 +2,30 @@ import { Link, useParams } from "react-router";
 import MissingEvent from "../components/MissingEvent";
 import SchedulingGrid from "../components/SchedulingGrid";
 
+function getSlotLevel(count, participantCount) {
+  if (participantCount === 0 || count === 0) {
+    return "0-percent";
+  }
+
+  const percentage = count / participantCount;
+
+  if (percentage === 1) {
+    return "100-percent";
+  }
+
+  if (percentage >= 0.8) {
+    return "80-percent";
+  }
+
+  if (percentage >= 0.6) {
+    return "60-percent";
+  }
+  if (percentage >= 0.4) {
+    return "40-percent";
+  }
+  return "20-percent";
+}
+
 function EventResults({ events }) {
   const { eventId } = useParams();
   const event = events.find((event) => String(event.id) === eventId);
@@ -10,12 +34,18 @@ function EventResults({ events }) {
     return <MissingEvent />;
   }
 
-  const commonTimes =
-    event.responses.length === 0
-      ? []
-      : event.responses[0].times.filter((time) =>
-          event.responses.every((response) => response.times.includes(time)),
-        );
+  const slotCounts = {};
+  event.responses.forEach((response) => {
+    response.times.forEach((time) => {
+      slotCounts[time] = (slotCounts[time] || 0) + 1;
+    });
+  });
+  
+  const participantCount = event.responses.length;
+  const slotLevels = {};
+  Object.entries(slotCounts).forEach(([time, count]) => {
+    slotLevels[time] = getSlotLevel(count, participantCount);
+  });
 
   return (
     <main>
@@ -23,7 +53,7 @@ function EventResults({ events }) {
         All Events
       </Link>
       <h1>{event.title} Results</h1>
-      <SchedulingGrid selectedTimes={commonTimes} readOnly={true} />
+      <SchedulingGrid slotLevels={slotLevels} readOnly={true} />
       {event.responses.length > 0 ? (
         <table>
           <caption>Participant Responses</caption>
@@ -37,7 +67,7 @@ function EventResults({ events }) {
             {event.responses.map((response) => (
               <tr key={response.name}>
                 <th scope="row">{response.name}</th>
-                <td>{response.times.join(", ")}</td>
+                <td>{response.times.map((time) => <span key={time} className={`time-widget level-${slotLevels[time]}`}>{time}</span>)}</td>
               </tr>
             ))}
           </tbody>
