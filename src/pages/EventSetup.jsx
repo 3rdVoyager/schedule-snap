@@ -8,8 +8,11 @@ function EventSetup({ setEvents }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    if (!title.trim()) {
+      return;
+    }
     const id = Date.now();
-    const newEvent = { id, title, type };
+    const newEvent = { id, title, type, responses: [] };
     setEvents((currentEvents) => [...currentEvents, newEvent]);
     navigate(`/events/${id}`);
   }

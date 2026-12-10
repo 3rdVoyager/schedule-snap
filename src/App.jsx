@@ -6,7 +6,7 @@ import "./typography.css";
 import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Events from "./pages/Events.jsx";
-import EventSetup from "./components/EventSetup.jsx";
+import EventSetup from "./pages/EventSetup.jsx";
 
 function App() {
   const [events, setEvents] = useState(() => {
