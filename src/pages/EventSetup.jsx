@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import "../Form.css";
 
 function EventSetup({ setEvents }) {
   const [title, setTitle] = useState("");
@@ -17,21 +18,23 @@ function EventSetup({ setEvents }) {
     navigate(`/events/${id}`);
   }
   return (
-    <div>
+    <main className="form-page">
       <h1>Event Setup</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="form-card" onSubmit={handleSubmit}>
+        <div className="form-field">
           <label htmlFor="title">Title</label>
           <input
+            className="form-input"
             type="text"
             id="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
         </div>
-        <div>
+        <div className="form-field">
           <label htmlFor="type">Type</label>
           <select
+            className="form-input"
             id="type"
             value={type}
             onChange={(e) => setType(e.target.value)}
@@ -42,7 +45,7 @@ function EventSetup({ setEvents }) {
         </div>
         <button type="submit">Create Event</button>
       </form>
-    </div>
+    </main>
   );
 }
 

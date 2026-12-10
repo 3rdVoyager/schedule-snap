@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../Form.css";
 
 function UserInput({ onSubmit }) {
   const [name, setName] = useState("");
@@ -13,11 +14,12 @@ function UserInput({ onSubmit }) {
   }
 
   return (
-    <div>
+    <section className="form-card">
       <form onSubmit={handleSubmit}>
-        <div>
+        <div className="form-field">
           <label htmlFor="name">Name</label>
           <input
+            className="form-input"
             type="text"
             id="name"
             value={name}
@@ -26,7 +28,7 @@ function UserInput({ onSubmit }) {
         </div>
         <button type="submit">Submit</button>
       </form>
-    </div>
+    </section>
   );
 }
 

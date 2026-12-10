@@ -1,0 +1,46 @@
+.form-page {
+  max-width: 36rem;
+}
+
+.form-card {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(15 118 110 / 8%);
+}
+
+.form-card form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.form-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.form-card button {
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 600;
+}
