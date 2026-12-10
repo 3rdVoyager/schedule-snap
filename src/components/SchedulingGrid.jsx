@@ -1,7 +1,7 @@
 import SchedulingDay from "./SchedulingDay";
 import "../Scheduling.css";
 
-function SchedulingGrid({ selectedTimes, onUpdateEventResponse }) {
+function SchedulingGrid({ selectedTimes, onUpdateEventResponse, mode }) {
   return (
     <div className="scheduling-grid">
       {[
@@ -18,6 +18,7 @@ function SchedulingGrid({ selectedTimes, onUpdateEventResponse }) {
           day={day}
           selectedTimes={selectedTimes}
           onUpdateEventResponse={onUpdateEventResponse}
+          mode={mode}
         ></SchedulingDay>
       ))}
     </div>
