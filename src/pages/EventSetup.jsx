@@ -4,6 +4,7 @@ import "../Form.css";
 
 function EventSetup({ setEvents }) {
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [type, setType] = useState("indefinite");
   const navigate = useNavigate();
 
@@ -13,7 +14,7 @@ function EventSetup({ setEvents }) {
       return;
     }
     const id = Date.now();
-    const newEvent = { id, title, type, responses: [] };
+    const newEvent = { id, title, description, type, responses: [] };
     setEvents((currentEvents) => [...currentEvents, newEvent]);
     navigate(`/events/${id}`);
   }
@@ -29,6 +30,16 @@ function EventSetup({ setEvents }) {
             id="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+          />
+        </div>
+        <div className="form-field">
+          <label htmlFor="description">Description</label>
+          <input
+            className="form-input"
+            type="text"
+            id="description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
           />
         </div>
         <div className="form-field">

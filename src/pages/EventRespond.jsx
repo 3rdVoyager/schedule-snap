@@ -2,21 +2,15 @@ import { useParams, Link } from "react-router";
 import { useState } from "react";
 import SchedulingGrid from "../components/SchedulingGrid";
 import UserInput from "../components/UserInput";
+import MissingEvent from "../components/MissingEvent";
 
-function EventPage({ events, setEvents }) {
+function EventRespond({ events, setEvents }) {
   const { eventId } = useParams();
   const event = events.find((event) => String(event.id) === eventId);
   const [participantName, setParticipantName] = useState("");
 
   if (!event) {
-    return (
-      <main>
-        <Link className="button button-primary" to="/events">
-          All Events
-        </Link>
-        <h1>Event not found</h1>
-      </main>
-    );
+    return <MissingEvent />;
   }
 
   const response = event.responses.find(
@@ -84,4 +78,4 @@ function EventPage({ events, setEvents }) {
   );
 }
 
-export default EventPage;
+export default EventRespond;

@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
-import EventPage from "./pages/EventPage";
 import "./variables.css";
 import "./typography.css";
 import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Events from "./pages/Events.jsx";
 import EventSetup from "./pages/EventSetup.jsx";
+import EventOverview from "./pages/EventOverview.jsx";
+import EventRespond from "./pages/EventRespond.jsx";
+import EventResults from "./pages/EventResults.jsx";
 
 function App() {
   const [events, setEvents] = useState(() => {
@@ -32,12 +34,20 @@ function App() {
           element={<Events setEvents={setEvents} events={events} />}
         />
         <Route
-          path="/events/setup"
-          element={<EventSetup setEvents={setEvents} events={events} />}
+          path="/events/new"
+          element={<EventSetup setEvents={setEvents} />}
         />
         <Route
           path="/events/:eventId"
-          element={<EventPage events={events} setEvents={setEvents} />}
+          element={<EventOverview events={events} />}
+        />
+        <Route
+          path="/events/:eventId/respond"
+          element={<EventRespond events={events} setEvents={setEvents} />}
+        />
+        <Route
+          path="/events/:eventId/results"
+          element={<EventResults events={events} />}
         />
       </Routes>
     </Router>
