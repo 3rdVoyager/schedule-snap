@@ -31,8 +31,14 @@ function App() {
           path="/events"
           element={<Events setEvents={setEvents} events={events} />}
         />
-        <Route path="/events/setup" element={<EventSetup setEvents={setEvents} events={events} />} />
-        <Route path="/events/:eventId" element={<EventPage events={events} setEvents={setEvents} />} />
+        <Route
+          path="/events/setup"
+          element={<EventSetup setEvents={setEvents} events={events} />}
+        />
+        <Route
+          path="/events/:eventId"
+          element={<EventPage events={events} setEvents={setEvents} />}
+        />
       </Routes>
     </Router>
   );

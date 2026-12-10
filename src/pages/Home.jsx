@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import "../Home.css";
 
 function Home() {
-
   return (
     <>
       <main>
@@ -18,10 +17,7 @@ function Home() {
               recommendations in seconds.
             </p>
             <div className="site-buttons">
-              <Link
-                to="/events"
-                className="button button-primary"
-              >
+              <Link to="/events" className="button button-primary">
                 Create an event
               </Link>
             </div>
@@ -70,10 +66,7 @@ function Home() {
             Create an event in minutes — no accounts, free, and open source.
           </p>
           <div className="site-buttons">
-            <Link
-              to="/events"
-              className="button button-primary"
-            >
+            <Link to="/events" className="button button-primary">
               Create an event
             </Link>
           </div>
