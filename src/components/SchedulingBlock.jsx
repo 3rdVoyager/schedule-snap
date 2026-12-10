@@ -1,8 +1,9 @@
-function SchedulingBlock({ timeRange, selected, onSelect, mode }) {
+function SchedulingBlock({ timeRange, selected, onToggleTime, readOnly }) {
   return (
     <button
-      className={`scheduling-block ${selected ? "selected" : ""} scheduling-block-${mode}`}
-      onClick={() => mode === "results" ? undefined : onSelect(timeRange)}
+      type="button"
+      className={`scheduling-block ${selected ? "selected" : ""} ${readOnly ? "scheduling-block-readonly" : ""}`}
+      onClick={readOnly ? undefined : () => onToggleTime(timeRange)}
     >
       {timeRange}
     </button>
