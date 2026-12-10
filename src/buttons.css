@@ -16,10 +16,6 @@ button {
   color: white;
 }
 
-button:hover {
-  background: var(--color-primary-dark);
-}
-
 .button {
   display: inline-flex;
   align-items: center;
