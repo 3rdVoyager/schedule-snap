@@ -21,42 +21,17 @@ main {
 
 a {
   text-decoration: none;
+  align-self: center;
 }
 
-button {
-  margin-right: 1rem;
-  padding: 0.7rem 1rem;
-  border: 0;
-  background: var(--color-primary);
-  color: white;
-  cursor: pointer;
-}
-
-.button-primary {
-  background: var(--color-primary);
-  color: white;
-}
-
-.button-primary:hover {
-  background: var(--color-primary-dark);
-  color: white;
-}
-
-.button {
-  margin-right: 1rem;
-  display: inline-flex;
+.page-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid transparent;
-  border-radius: 0.6rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
+}
+
+.page-header a {
+  margin: 0;
 }
 
 table {

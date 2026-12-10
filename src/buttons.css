@@ -1,0 +1,53 @@
+button,
+.button {
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+button {
+  background: var(--color-primary);
+  color: white;
+}
+
+button:hover {
+  background: var(--color-primary-dark);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.button + .button {
+  margin-left: 0.75rem;
+}
+
+.button-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.button-primary:hover {
+  background: var(--color-primary-dark);
+  color: white;
+}
+
+.button-secondary {
+  background: var(--color-accent);
+  color: white;
+}
+
+.button-secondary:hover {
+  background: var(--color-accent-hover);
+  color: white;
+}

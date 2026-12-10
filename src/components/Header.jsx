@@ -20,6 +20,9 @@ function Header() {
         <Link className="nav-link" to="/events">
           Events
         </Link>
+        <Link className="button button-primary" to="/events/new">
+          Create Event
+        </Link>
       </nav>
     </header>
   );
