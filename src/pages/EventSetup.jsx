@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import "../Form.css";
+import "../forms.css";
 
 function EventSetup({ setEvents }) {
   const [title, setTitle] = useState("");

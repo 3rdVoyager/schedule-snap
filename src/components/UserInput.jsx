@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../Form.css";
+import "../forms.css";
 
 function UserInput({ onSubmit }) {
   const [name, setName] = useState("");
