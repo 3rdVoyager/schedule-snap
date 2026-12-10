@@ -49,14 +49,16 @@ function EventResults({ events }) {
 
   return (
     <main>
-      <Link className="button button-primary" to="/events">
-        All Events
-      </Link>
-      <h1>{event.title} Results</h1>
+      <div className="page-header">
+        <h1>{event.title} Results</h1>
+        <Link className="button button-primary" to={`/events/${eventId}`}>
+          Back to Event Overview
+        </Link>
+      </div>
       <SchedulingGrid slotLevels={slotLevels} readOnly={true} />
       {event.responses.length > 0 ? (
         <table>
-          <caption>Participant Responses</caption>
+          <caption>Participant Responses ({event.responses.length})</caption>
           <thead>
             <tr>
               <th scope="col">Participant</th>
@@ -67,7 +69,16 @@ function EventResults({ events }) {
             {event.responses.map((response) => (
               <tr key={response.name}>
                 <th scope="row">{response.name}</th>
-                <td>{response.times.map((time) => <span key={time} className={`time-widget level-${slotLevels[time]}`}>{time}</span>)}</td>
+                <td>
+                  {response.times.map((time) => (
+                    <span
+                      key={time}
+                      className={`time-widget level-${slotLevels[time]}`}
+                    >
+                      {time}
+                    </span>
+                  ))}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -61,10 +61,12 @@ function EventRespond({ events, setEvents }) {
   return (
     <>
       <main>
-        <Link className="button button-primary" to="/events">
-          All Events
-        </Link>
-        <h1>{event.title}</h1>
+        <div className="page-header">
+          <h1>{event.title}</h1>
+          <Link className="button button-primary" to={`/events/${eventId}`}>
+            Back to Event Overview
+          </Link>
+        </div>
         {participantName ? (
           <SchedulingGrid
             selectedTimes={selectedTimes}

@@ -12,10 +12,12 @@ function EventOverview({ events }) {
   return (
     <>
       <main>
-        <Link className="button button-primary" to="/events">
-          All Events
-        </Link>
-        <h1>{event.title}</h1>
+        <div className="page-header">
+          <h1>{event.title}</h1>
+          <Link className="button button-primary" to="/events">
+            Back to Events List
+          </Link>
+        </div>
         <p>{event.description}</p>
         <Link
           className="button button-primary"
