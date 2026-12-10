@@ -17,7 +17,7 @@ function UserInput({ onSubmit }) {
     <section className="form-card">
       <form onSubmit={handleSubmit}>
         <div className="form-field">
-          <label htmlFor="name">Name</label>
+          <label htmlFor="name">Enter your name</label>
           <input
             className="form-input"
             type="text"
