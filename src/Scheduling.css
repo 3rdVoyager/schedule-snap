@@ -28,6 +28,28 @@
   color: var(--color-text);
 }
 
+.scheduling-block {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.scheduling-block:hover:not(.scheduling-block-readonly) {
+  background: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+.scheduling-block.selected {
+  background: var(--color-primary);
+  color: white;
+}
+
 .level-0-percent {
   background: var(--color-surface);
   color: var(--color-text);
@@ -56,26 +78,4 @@
 .level-100-percent {
   background: var(--color-accent);
   color: var(--color-text);
-}
-
-.scheduling-block {
-  display: block;
-  width: 100%;
-  min-height: 2.5rem;
-  border-radius: 0;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-
-.scheduling-block:hover:not(.scheduling-block-readonly) {
-  background: var(--color-primary-light);
-  color: var(--color-text);
-}
-
-.scheduling-block.selected {
-  background: var(--color-primary);
-  color: white;
 }
