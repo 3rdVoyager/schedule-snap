@@ -4,12 +4,14 @@ import "../Events.css";
 function Events({ events }) {
   return (
     <main className="events-page">
-      <Link to="/events/new" className="button button-primary">
-        Create an event
-      </Link>
-      {events.length > 0 && (
+      {events.length > 0 ? (
         <section className="saved-events">
-          <h2>Your events</h2>
+          <div className="page-header">
+            <h2>Your events</h2>
+            <Link to="/events/new" className="button button-primary">
+              Create an event
+            </Link>
+          </div>
           <ul>
             {events.map((event) => (
               <li key={event.id}>
@@ -17,6 +19,14 @@ function Events({ events }) {
               </li>
             ))}
           </ul>
+        </section>
+      ) : (
+        <section className="no-events">
+          <h2>No events found</h2>
+          <p>Create an event to get started.</p>
+          <Link to="/events/new" className="button button-primary">
+            Create an event
+          </Link>
         </section>
       )}
     </main>

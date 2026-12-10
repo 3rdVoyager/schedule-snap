@@ -1,7 +1,3 @@
-.events-page > .button {
-  margin-bottom: 1.5rem;
-}
-
 .saved-events {
   margin-top: 1.5rem;
 }
@@ -22,11 +18,11 @@
   background: var(--color-surface);
 }
 
-.saved-events a {
+.saved-events a:not(.button-primary) {
   color: var(--color-primary-dark);
   font-weight: 600;
 }
 
-.saved-events a:hover {
+.saved-events a:not(.button-primary):hover {
   color: var(--color-primary);
 }
