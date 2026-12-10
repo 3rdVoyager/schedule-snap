@@ -36,7 +36,7 @@ function EventRespond({ events, setEvents }) {
     }
   }
 
-  function updateEventResponse(timeRange) {
+  function handleToggleTime(timeRange) {
     updateEvent({
       ...event,
       responses: event.responses.map((response) => {
@@ -68,7 +68,8 @@ function EventRespond({ events, setEvents }) {
         {participantName ? (
           <SchedulingGrid
             selectedTimes={selectedTimes}
-            onUpdateEventResponse={updateEventResponse}
+            onToggleTime={handleToggleTime}
+            readOnly={false}
           />
         ) : (
           <UserInput onSubmit={handleUserSubmit} />

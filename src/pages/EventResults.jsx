@@ -23,7 +23,7 @@ function EventResults({ events }) {
         All Events
       </Link>
       <h1>{event.title} Results</h1>
-      <SchedulingGrid selectedTimes={commonTimes} mode="results" />
+      <SchedulingGrid selectedTimes={commonTimes} readonly={true} />
       {event.responses.length > 0 ? (
         <table>
           <caption>Participant Responses</caption>

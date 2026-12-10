@@ -1,9 +1,5 @@
 import SchedulingBlock from "./SchedulingBlock";
-function SchedulingDay({ day, selectedTimes, onUpdateEventResponse, mode }) {
-  function handleSelect(timeRange) {
-    onUpdateEventResponse(day + " " + timeRange);
-  }
-  
+function SchedulingDay({ day, selectedTimes, onToggleTime, readOnly }) {
   return (
     <div className="scheduling-day">
       <h2>{day}</h2>
@@ -13,9 +9,9 @@ function SchedulingDay({ day, selectedTimes, onUpdateEventResponse, mode }) {
           <SchedulingBlock
             key={hour}
             timeRange={timeRange}
-            selected={selectedTimes.includes(day + " " + timeRange)}
-            onSelect={mode === "results" ? undefined : handleSelect}
-            mode={mode}
+            selected={selectedTimes.includes(`${day} ${timeRange}`)}
+            onToggleTime={() => onToggleTime(`${day} ${timeRange}`)}
+            readOnly={readOnly}
           />
         );
       })}

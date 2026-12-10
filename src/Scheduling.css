@@ -29,8 +29,12 @@
   font-size: 0.8rem;
 }
 
-.scheduling-block:hover:not(.scheduling-block-results),
-.scheduling-block.selected {
+.scheduling-block:hover:not(.scheduling-block-readonly) {
   background: var(--color-primary);
+  color: white;
+}
+
+.scheduling-block.selected {
+  background: var(--color-primary-dark);
   color: white;
 }
