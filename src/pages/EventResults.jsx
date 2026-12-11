@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 import MissingEvent from "../components/MissingEvent";
+import "../EventResults.css";
 
 function getSlotLevel(count, participantCount) {
   if (participantCount === 0 || count === 0) {
@@ -25,6 +26,13 @@ function getSlotLevel(count, participantCount) {
   return "20-percent";
 }
 
+function getSlotPercentage(count, participantCount) {
+  if (participantCount === 0 || count === 0) {
+    return 0;
+  }
+  return count / participantCount;
+}
+
 function EventResults({ events }) {
   const { eventId } = useParams();
   const event = events.find((event) => String(event.id) === eventId);
@@ -43,7 +51,10 @@ function EventResults({ events }) {
   const participantCount = event.responses.length;
   const slotLevels = {};
   Object.entries(slotCounts).forEach(([time, count]) => {
-    slotLevels[time] = getSlotLevel(count, participantCount);
+    slotLevels[time] = {
+      level: getSlotLevel(count, participantCount),
+      percentage: getSlotPercentage(count, participantCount),
+    };
   });
 
   return (
@@ -54,6 +65,28 @@ function EventResults({ events }) {
           Back to Event Overview
         </Link>
       </div>
+
+
+      <section className="results-dates-summary">
+        <h2>Available Dates and Times</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date and Time</th>
+              <th scope="col">Percent Available</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(slotLevels).map(([time, { level, percentage }]) => (
+              <tr key={time}>
+                <td>{time}</td>
+                <td><span className={`percentage-badge level-${level}`}>{Math.round(percentage * 100)}%</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
       {event.responses.length > 0 ? (
         <table>
           <caption>Participant Responses ({event.responses.length})</caption>
@@ -71,7 +104,7 @@ function EventResults({ events }) {
                   {response.times.map((time) => (
                     <span
                       key={time}
-                      className={`time-widget level-${slotLevels[time]}`}
+                      className={`time-widget level-${slotLevels[time].level}`}
                     >
                       {time}
                     </span>
