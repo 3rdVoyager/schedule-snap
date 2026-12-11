@@ -2,15 +2,21 @@
 
 This document describes the shape of the scheduling data used by the app.
 
+The current model uses a fixed calendar date range for every event. Recurring
+availability is a possible future feature, but it is not part of the current
+model.
+
 ## Current event shape
 
-New events currently contain:
+New events should contain:
 
 ```js
 {
   id: 1733760000000,
   title: "Team meeting",
-  type: "indefinite",
+  description: "Find a time next week",
+  startDate: "2026-12-14",
+  endDate: "2026-12-20",
   responses: []
 }
 ```
@@ -19,96 +25,60 @@ New events currently contain:
 
 - `id`: A number used to identify the event. It currently comes from `Date.now()`.
 - `title`: The event or poll title.
-- `type`: Either `"indefinite"` or `"definite"`.
+- `description`: Optional context shown to participants.
+- `startDate`: The first date in the inclusive calendar range.
+- `endDate`: The last date in the inclusive calendar range.
 - `responses`: An array of participant responses.
+
+Dates use the `YYYY-MM-DD` format so they can be stored safely in JSON and
+localStorage.
 
 ## Participant responses
 
-Each participant response has a name and selected scheduling slots:
+Each participant response has a name and selected date-time slots:
 
 ```js
 {
   name: "Alex",
   times: [
-    "Monday 9:00 - 10:00",
-    "Wednesday 14:00 - 15:00"
+    "2026-12-14 09:00 - 10:00",
+    "2026-12-16 14:00 - 15:00"
   ]
 }
 ```
 
-The `times` array uses one string per selected slot.
-
-The day is included in the string because the same time can be selected on multiple days:
+The `times` array uses one string per selected slot. The date is included
+because the same time can be selected on different dates:
 
 ```text
-Monday 9:00 - 10:00
-Tuesday 9:00 - 10:00
+2026-12-14 09:00 - 10:00
+2026-12-15 09:00 - 10:00
 ```
 
 These are different slots.
 
-## Complete indefinite event
+## Example event with responses
 
-An indefinite event searches for recurring availability rather than a specific calendar range.
-
-```js
-{
-  id: 1733760000000,
-  title: "Find a weekly meeting time",
-  type: "indefinite",
-  period: "week",
-  responses: [
-    {
-      name: "Alex",
-      times: [
-        "Monday 9:00 - 10:00",
-        "Wednesday 14:00 - 15:00"
-      ]
-    },
-    {
-      name: "Jordan",
-      times: [
-        "Monday 9:00 - 10:00"
-      ]
-    }
-  ]
-}
-```
-
-The planned `period` values are:
-
-```text
-day
-week
-month
-```
-
-## Planned definite event
-
-A definite event uses actual calendar dates.
+An event uses actual calendar dates for both its grid and participant responses.
 
 ```js
 {
   id: 1733760000000,
   title: "December planning meeting",
-  type: "definite",
-  dateRange: {
-    start: "2026-12-09",
-    end: "2026-12-16"
-  },
+  description: "Find a time during the planning week",
+  startDate: "2026-12-14",
+  endDate: "2026-12-20",
   responses: [
     {
       name: "Alex",
       times: [
-        "2026-12-09 09:00 - 10:00",
-        "2026-12-12 14:00 - 15:00"
+        "2026-12-14 09:00 - 10:00",
+        "2026-12-18 14:00 - 15:00"
       ]
     }
   ]
 }
 ```
-
-Dates are stored as strings in `YYYY-MM-DD` format.
 
 ## Update rules
 
@@ -118,16 +88,3 @@ When a participant selects a slot:
 2. Find the participant's response by `name`.
 3. If the slot is not selected, add it to `times`.
 4. If the slot is already selected, remove it from `times`.
-5. Create new arrays and objects rather than mutating the existing state.
-
-## Future considerations
-
-This model is intentionally simple. Later, the app may replace slot strings with objects:
-
-```js
-{
-  date: "2026-12-09",
-  start: "09:00",
-  end: "10:00"
-}
-```
