@@ -56,7 +56,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
           />
         </div>
         <div className="form-field">
-          <label htmlFor="period">Start Date and Time</label>
+          <label htmlFor="startDate">Start Date and Time</label>
           <input
             className="form-input"
             id="startDate"
@@ -75,7 +75,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
             type="datetime-local"
           />
         </div>
-        <button type="submit">Create Event</button>
+        <button type="submit">{event ? "Update Event" : "Create Event"}</button>
       </form>
     </main>
   );
