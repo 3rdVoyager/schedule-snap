@@ -88,6 +88,11 @@
   box-shadow: 0 0 0 2px var(--color-primary-light);
 }
 
+.date-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .time-selector {
   min-width: 0;
 }
@@ -139,6 +144,11 @@
 .time-button.selected {
   background: var(--color-primary);
   color: white;
+}
+
+.time-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .time-label {

@@ -28,6 +28,8 @@ function Scheduler({ startDate, endDate, selectedTimes, onTimeSelect }) {
       ></DateSelector>
       <TimeSelector
         viewingDate={viewingDate}
+        startDate={startDate}
+        endDate={endDate}
         selectedTimes={selectedTimes}
         onTimeSelect={onTimeSelect}
       ></TimeSelector>
