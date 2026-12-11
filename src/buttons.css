@@ -38,6 +38,12 @@ button {
   color: white;
 }
 
+.button-primary:active {
+  background: var(--color-primary-dark);
+  color: white;
+  transform: scale(0.98);
+}
+
 .button-secondary {
   background: var(--color-accent);
   color: white;
@@ -46,4 +52,10 @@ button {
 .button-secondary:hover {
   background: var(--color-accent-hover);
   color: white;
+}
+
+.button-secondary:active {
+  background: var(--color-accent-hover);
+  color: white;
+  transform: scale(0.98);
 }
