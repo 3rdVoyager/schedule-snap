@@ -5,7 +5,6 @@ import "../forms.css";
 function EventSetup({ setEvents }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [type, setType] = useState("indefinite");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const navigate = useNavigate();
@@ -43,18 +42,6 @@ function EventSetup({ setEvents }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
-        </div>
-        <div className="form-field">
-          <label htmlFor="type">Type</label>
-          <select
-            className="form-input"
-            id="type"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-          >
-            <option value="indefinite">Indefinite</option>
-            <option value="definite">Definite</option>
-          </select>
         </div>
         <div className="form-field">
           <label htmlFor="period">Start Date</label>
