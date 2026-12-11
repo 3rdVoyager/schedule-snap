@@ -13,6 +13,24 @@ function EventRespond({ events, setEvents }) {
     return <MissingEvent />;
   }
 
+  const startDate = new Date(event.startDate);
+  const endDate = new Date(event.endDate);
+  const hasValidDates =
+    !Number.isNaN(startDate.getTime()) && !Number.isNaN(endDate.getTime());
+
+  if (!hasValidDates) {
+    return (
+      <main>
+        <h1>Invalid event dates</h1>
+        <p>This event was created with an older date format.</p>
+        <p>Delete it and create a new event to continue.</p>
+        <Link className="button button-primary" to="/events">
+          Back to Events
+        </Link>
+      </main>
+    );
+  }
+
   const response = event.responses.find(
     (response) => response.name === participantName,
   );
@@ -69,8 +87,8 @@ function EventRespond({ events, setEvents }) {
             </Link>
           </div>
           <Scheduler
-            startDate={new Date(event.startDate)}
-            endDate={new Date(event.endDate)}
+            startDate={startDate}
+            endDate={endDate}
             selectedTimes={selectedTimes}
             onTimeSelect={handleToggleTime}
           />
