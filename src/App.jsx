@@ -32,7 +32,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route
           path="/events"
-          element={<Events events={events} />}
+          element={<Events events={events} setEvents={setEvents} />}
         />
         <Route
           path="/events/new"
