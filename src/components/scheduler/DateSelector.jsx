@@ -23,8 +23,13 @@ function DateSelector({
     <div className="date-selector">
       <div className="date-selector-header">
         <div className="date-selector-month-controls">
-          <button onClick={() => changeMonth(viewingMonth, -1)}>
-            Previous Month
+          <button
+            type="button"
+            aria-label="Previous month"
+            title="Previous month"
+            onClick={() => changeMonth(viewingMonth, -1)}
+          >
+            ←
           </button>
           <div className="date-selector-month">
             {new Date(viewingMonth.year, viewingMonth.month).toLocaleDateString(
@@ -35,8 +40,13 @@ function DateSelector({
               },
             )}
           </div>
-          <button onClick={() => changeMonth(viewingMonth, 1)}>
-            Next Month
+          <button
+            type="button"
+            aria-label="Next month"
+            title="Next month"
+            onClick={() => changeMonth(viewingMonth, 1)}
+          >
+            →
           </button>
         </div>
         <div className="date-selector-week-header">
@@ -58,6 +68,15 @@ function DateSelector({
           onViewingDateSelect={onViewingDateSelect}
         />
       ))}
+      <div className="date-selector-details">
+        <h2>
+          {new Date(`${viewingDate}T00:00:00`).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+          })}
+        </h2>
+        <p>Click a time row to mark when you are available.</p>
+      </div>
     </div>
   );
 }
