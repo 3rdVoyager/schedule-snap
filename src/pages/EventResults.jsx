@@ -47,7 +47,7 @@ function EventResults({ events }) {
       slotCounts[time] = (slotCounts[time] || 0) + 1;
     });
   });
-  
+
   const participantCount = event.responses.length;
   const slotLevels = {};
   Object.entries(slotCounts).forEach(([time, count]) => {
@@ -65,10 +65,34 @@ function EventResults({ events }) {
           Back to Event Overview
         </Link>
       </div>
-
+      <section className="results-summary">
+        <h2>Best Dates and Times</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date and Time</th>
+              <th scope="col">Percent Available</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(slotLevels).map(([time, { level, percentage }]) =>
+              percentage >= 0.75 ? (
+                <tr key={time}>
+                  <td>{time}</td>
+                  <td>
+                    <span className={`percentage-badge level-${level}`}>
+                      {Math.round(percentage * 100)}%
+                    </span>
+                  </td>
+                </tr>
+              ) : null,
+            )}
+          </tbody>
+        </table>
+      </section>
 
       <section className="results-dates-summary">
-        <h2>Available Dates and Times</h2>
+        <h2>All Dates and Times</h2>
         <table>
           <thead>
             <tr>
@@ -80,16 +104,20 @@ function EventResults({ events }) {
             {Object.entries(slotLevels).map(([time, { level, percentage }]) => (
               <tr key={time}>
                 <td>{time}</td>
-                <td><span className={`percentage-badge level-${level}`}>{Math.round(percentage * 100)}%</span></td>
+                <td>
+                  <span className={`percentage-badge level-${level}`}>
+                    {Math.round(percentage * 100)}%
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </section>
 
+      <h2>Participant Responses ({event.responses.length})</h2>
       {event.responses.length > 0 ? (
         <table>
-          <caption>Participant Responses ({event.responses.length})</caption>
           <thead>
             <tr>
               <th scope="col">Participant</th>
