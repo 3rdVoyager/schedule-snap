@@ -1,9 +1,9 @@
 .scheduler {
   display: grid;
-  grid-template-columns: minmax(15rem, 18rem) minmax(18rem, 1fr);
-  gap: 1.5rem;
-  align-items: start;
-  padding: 1rem;
+  grid-template-columns: minmax(18rem, 20rem) minmax(20rem, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+  padding: 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -11,7 +11,8 @@
 }
 
 .date-selector {
-  padding: 1rem;
+  min-width: 0;
+  padding: 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   background: var(--color-background);
@@ -26,11 +27,14 @@
 }
 
 .date-selector-month-controls button {
-  padding: 0.45rem 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   border-radius: 0.4rem;
   background: transparent;
   color: var(--color-primary-dark);
-  font-size: 0.85rem;
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .date-selector-month-controls button:hover {
@@ -47,6 +51,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 0.25rem;
+  margin: 0.25rem 0;
 }
 
 .date-selector-week-header {
@@ -58,8 +63,9 @@
 }
 
 .date-button {
+  width: 100%;
   aspect-ratio: 1;
-  min-width: 2rem;
+  min-width: 0;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 50%;
@@ -83,46 +89,65 @@
 }
 
 .time-selector {
+  min-width: 0;
+}
+
+.date-selector-details {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.date-selector-details h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.date-selector-details p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.time-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(7rem, 1fr));
-  gap: 0.5rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
 }
 
 .time-button {
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
   background: var(--color-background);
   color: var(--color-text);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 500;
+  text-align: left;
 }
 
 .time-button:hover {
-  border-color: var(--color-primary);
   background: var(--color-primary-light);
   color: var(--color-text);
 }
 
 .time-button.selected {
-  border-color: var(--color-primary-dark);
   background: var(--color-primary);
   color: white;
+}
+
+.time-label {
+  display: block;
+  max-width: 5rem;
 }
 
 @media (max-width: 48rem) {
   .scheduler {
     grid-template-columns: 1fr;
-  }
-
-  .time-selector {
-    grid-template-columns: repeat(3, minmax(6rem, 1fr));
-  }
-}
-
-@media (max-width: 30rem) {
-  .time-selector {
-    grid-template-columns: repeat(2, minmax(6rem, 1fr));
   }
 }
