@@ -7,7 +7,7 @@ function Events({ events }) {
       {events.length > 0 ? (
         <section className="saved-events">
           <div className="page-header">
-            <h1>Your events</h1>
+            <h1>Your Events</h1>
             <Link to="/events/new" className="button button-primary">
               Create an event
             </Link>
