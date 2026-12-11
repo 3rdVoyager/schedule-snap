@@ -12,13 +12,26 @@
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   background: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.saved-events a:not(.button-primary) {
+.saved-event-title {
   color: var(--color-primary-dark);
   font-weight: 600;
 }
 
-.saved-events a:not(.button-primary):hover {
+.saved-event-title:hover {
   color: var(--color-primary);
+}
+
+.saved-event-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.saved-event-actions .button {
+  padding: 0.25rem 0.5rem;
+  margin: 0;
 }

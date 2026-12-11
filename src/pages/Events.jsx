@@ -1,7 +1,12 @@
 import { Link } from "react-router";
 import "../Events.css";
 
-function Events({ events }) {
+function Events({ events, setEvents }) {
+  function onDeleteEvent(eventId) {
+    setEvents((currentEvents) =>
+      currentEvents.filter((event) => event.id !== eventId),
+    );
+  }
   return (
     <main className="events-page">
       {events.length > 0 ? (
@@ -15,7 +20,27 @@ function Events({ events }) {
           <ul>
             {events.map((event) => (
               <li key={event.id}>
-                <Link to={`/events/${event.id}`}>{event.title}</Link>
+                <Link className="saved-event-title" to={`/events/${event.id}`}>{event.title}</Link>
+                <div className="saved-event-actions">
+                  <Link
+                    to={`/events/${event.id}/edit`}
+                    className="button button-small button-secondary-outline"
+                  >
+                    Edit
+                  </Link>
+                  <button
+                    onClick={() => onDeleteEvent(event.id)}
+                    className="button button-small button-secondary-outline"
+                  >
+                    Delete
+                  </button>
+                  <Link
+                    to={`/events/${event.id}/results`}
+                    className="button button-small button-primary-outline"
+                  >
+                    View Results
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>
