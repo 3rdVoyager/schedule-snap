@@ -60,24 +60,27 @@ function EventRespond({ events, setEvents }) {
 
   return (
     <>
-      <main>
-        <div className="page-header">
-          <h1>{event.title}</h1>
-          <Link className="button button-primary" to={`/events/${eventId}`}>
-            Back to Event Overview
-          </Link>
-        </div>
-        {participantName ? (
+      {participantName ? (
+        <main>
+          <div className="page-header">
+            <h1>{event.title}</h1>
+            <Link className="button button-primary" to={`/events/${eventId}`}>
+              Back to Event Overview
+            </Link>
+          </div>
           <Scheduler
             startDate={new Date(event.startDate)}
             endDate={new Date(event.endDate)}
             selectedTimes={selectedTimes}
             onTimeSelect={handleToggleTime}
           />
-        ) : (
+        </main>
+      ) : (
+        <main className="form-page">
+          <h1>Respond to {event.title}</h1>
           <UserInput onSubmit={handleUserSubmit} />
-        )}
-      </main>
+        </main>
+      )}
     </>
   );
 }
