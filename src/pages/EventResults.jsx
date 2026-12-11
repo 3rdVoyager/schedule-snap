@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router";
 import MissingEvent from "../components/MissingEvent";
-import SchedulingGrid from "../components/SchedulingGrid";
 
 function getSlotLevel(count, participantCount) {
   if (participantCount === 0 || count === 0) {
@@ -55,7 +54,6 @@ function EventResults({ events }) {
           Back to Event Overview
         </Link>
       </div>
-      <SchedulingGrid slotLevels={slotLevels} readOnly={true} />
       {event.responses.length > 0 ? (
         <table>
           <caption>Participant Responses ({event.responses.length})</caption>
