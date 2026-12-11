@@ -6,6 +6,7 @@ function DateCell({ date, active, selected, onViewingDateSelect }) {
   return (
     <button
       type="button"
+      disabled={!active}
       className={`date-button ${active ? "active" : ""} ${
         selected ? "selected" : ""
       }`}
