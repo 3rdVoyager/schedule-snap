@@ -9,11 +9,11 @@ function getCurrentDateTime() {
   return new Date(now.getTime() - offset).toISOString().slice(0, 16);
 }
 
-function EventSetup({ setEvents }) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [startDate, setStartDate] = useState(getCurrentDateTime());
-  const [endDate, setEndDate] = useState("");
+function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
+  const [title, setTitle] = useState(event?.title || "");
+  const [description, setDescription] = useState(event?.description || "");
+  const [startDate, setStartDate] = useState(event?.startDate || getCurrentDateTime());
+  const [endDate, setEndDate] = useState(event?.endDate || getCurrentDateTime());
   const navigate = useNavigate();
 
   function handleSubmit(e) {
@@ -26,14 +26,14 @@ function EventSetup({ setEvents }) {
       alert("Start date must be before end date");
       return;
     }
-    const id = Date.now();
-    const newEvent = { id, title, description, startDate, endDate, responses: [] };
-    setEvents((currentEvents) => [...currentEvents, newEvent]);
-    navigate(`/events/${id}`);
+    const id = event ? event.id : Date.now();
+    const newEvent = event ? { ...event, title, description, startDate, endDate } : { id, title, description, startDate, endDate, responses: [] };
+    event ? onUpdateEvent(newEvent) : onCreateEvent(newEvent);
+    navigate(event ? `/events/${event.id}` : `/events/${id}`);
   }
   return (
     <main className="form-page">
-      <h1>Event Setup</h1>
+      <h1>{event ? "Edit Event" : "Create Event"}</h1>
       <form className="form-card" onSubmit={handleSubmit}>
         <div className="form-field">
           <label htmlFor="title">Title</label>
