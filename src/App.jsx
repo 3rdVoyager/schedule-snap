@@ -10,19 +10,12 @@ import EventRespond from "./pages/EventRespond.jsx";
 import EventResults from "./pages/EventResults.jsx";
 import EventNew from "./pages/EventNew.jsx";
 import EventEdit from "./pages/EventEdit.jsx";
+import { loadEvents, saveEvents } from "./utils/storage.js";
 
 function App() {
-  const [events, setEvents] = useState(() => {
-    const storedEvents = localStorage.getItem("events");
-    if (storedEvents) {
-      return JSON.parse(storedEvents);
-    } else {
-      return [];
-    }
-  });
-
+  const [events, setEvents] = useState(loadEvents());
   useEffect(() => {
-    localStorage.setItem("events", JSON.stringify(events));
+    saveEvents(events);
   }, [events]);
 
   return (
