@@ -3,6 +3,9 @@ import "../Events.css";
 
 function Events({ events, setEvents }) {
   function onDeleteEvent(eventId) {
+    if (!window.confirm("Delete this event?")) {
+      return;
+    }
     setEvents((currentEvents) =>
       currentEvents.filter((event) => event.id !== eventId),
     );
