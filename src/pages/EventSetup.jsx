@@ -2,20 +2,32 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import "../forms.css";
 
+function getCurrentDateTime() {
+  const now = new Date();
+  const offset = now.getTimezoneOffset() * 60000;
+
+  return new Date(now.getTime() - offset).toISOString().slice(0, 16);
+}
+
 function EventSetup({ setEvents }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [startDate, setStartDate] = useState("");
+  const [startDate, setStartDate] = useState(getCurrentDateTime());
   const [endDate, setEndDate] = useState("");
   const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!title.trim()) {
+    if (!title.trim() || !startDate || !endDate) {
+      alert("Please fill in all fields");
+      return;
+    }
+    if (new Date(startDate) >= new Date(endDate)) {
+      alert("Start date must be before end date");
       return;
     }
     const id = Date.now();
-    const newEvent = { id, title, description, type, responses: [] };
+    const newEvent = { id, title, description, startDate, endDate, responses: [] };
     setEvents((currentEvents) => [...currentEvents, newEvent]);
     navigate(`/events/${id}`);
   }
@@ -44,23 +56,23 @@ function EventSetup({ setEvents }) {
           />
         </div>
         <div className="form-field">
-          <label htmlFor="period">Start Date</label>
+          <label htmlFor="period">Start Date and Time</label>
           <input
             className="form-input"
             id="startDate"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            type="date"
+            type="datetime-local"
           />
         </div>
         <div className="form-field">
-          <label htmlFor="endDate">End Date</label>
+          <label htmlFor="endDate">End Date and Time</label>
           <input
             className="form-input"
             id="endDate"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            type="date"
+            type="datetime-local"
           />
         </div>
         <button type="submit">Create Event</button>

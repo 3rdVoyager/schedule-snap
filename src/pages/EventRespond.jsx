@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router";
 import { useState } from "react";
-import SchedulingGrid from "../components/SchedulingGrid";
+import Scheduler from "../components/scheduler/Scheduler";
 import UserInput from "../components/UserInput";
 import MissingEvent from "../components/MissingEvent";
 
@@ -68,10 +68,11 @@ function EventRespond({ events, setEvents }) {
           </Link>
         </div>
         {participantName ? (
-          <SchedulingGrid
+          <Scheduler
+            startDate={new Date(event.startDate)}
+            endDate={new Date(event.endDate)}
             selectedTimes={selectedTimes}
-            onToggleTime={handleToggleTime}
-            readOnly={false}
+            onTimeSelect={handleToggleTime}
           />
         ) : (
           <UserInput onSubmit={handleUserSubmit} />
