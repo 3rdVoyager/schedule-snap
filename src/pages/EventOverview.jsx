@@ -63,6 +63,9 @@ function EventOverview({ events }) {
           >
             View Results
           </Link>
+          <Link className="button button-secondary" to={`/events/${eventId}/edit`}>
+            Edit Event
+          </Link>
         </div>
       </section>
 

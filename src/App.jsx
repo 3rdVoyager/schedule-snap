@@ -5,10 +5,11 @@ import "./typography.css";
 import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Events from "./pages/Events.jsx";
-import EventSetup from "./pages/EventSetup.jsx";
 import EventOverview from "./pages/EventOverview.jsx";
 import EventRespond from "./pages/EventRespond.jsx";
 import EventResults from "./pages/EventResults.jsx";
+import EventNew from "./pages/EventNew.jsx";
+import EventEdit from "./pages/EventEdit.jsx";
 
 function App() {
   const [events, setEvents] = useState(() => {
@@ -35,7 +36,7 @@ function App() {
         />
         <Route
           path="/events/new"
-          element={<EventSetup setEvents={setEvents} />}
+          element={<EventNew setEvents={setEvents} />}
         />
         <Route
           path="/events/:eventId"
@@ -48,6 +49,10 @@ function App() {
         <Route
           path="/events/:eventId/results"
           element={<EventResults events={events} />}
+        />
+        <Route
+          path="/events/:eventId/edit"
+          element={<EventEdit events={events} setEvents={setEvents} />}
         />
       </Routes>
     </Router>
