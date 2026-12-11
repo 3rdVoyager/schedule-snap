@@ -156,45 +156,6 @@
   max-width: 5rem;
 }
 
-.time-widget {
-  display: inline-block;
-  margin: 0.25rem;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  color: var(--color-text);
-}
-
-.level-0-percent {
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.level-20-percent {
-  background: var(--color-primary-light);
-  color: var(--color-text);
-}
-
-.level-40-percent {
-  background: var(--color-primary-medium);
-  color: var(--color-text);
-}
-
-.level-60-percent {
-  background: var(--color-primary);
-  color: var(--color-text);
-}
-
-.level-80-percent {
-  background: var(--color-primary-dark);
-  color: white;
-}
-
-.level-100-percent {
-  background: var(--color-accent);
-  color: var(--color-text);
-}
-
 @media (max-width: 48rem) {
   .scheduler {
     grid-template-columns: 1fr;
