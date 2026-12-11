@@ -136,7 +136,7 @@
   text-align: left;
 }
 
-.time-button:hover {
+.time-button:hover:not(:disabled) {
   background: var(--color-primary-light);
   color: var(--color-text);
 }
