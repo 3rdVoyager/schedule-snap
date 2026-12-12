@@ -12,8 +12,12 @@ function getCurrentDateTime() {
 function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
   const [title, setTitle] = useState(event?.title || "");
   const [description, setDescription] = useState(event?.description || "");
-  const [startDate, setStartDate] = useState(event?.startDate || getCurrentDateTime());
-  const [endDate, setEndDate] = useState(event?.endDate || getCurrentDateTime());
+  const [startDate, setStartDate] = useState(
+    event?.startDate || getCurrentDateTime(),
+  );
+  const [endDate, setEndDate] = useState(
+    event?.endDate || getCurrentDateTime(),
+  );
   const navigate = useNavigate();
 
   function handleSubmit(e) {
@@ -26,8 +30,12 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
       alert("Start date must be before end date");
       return;
     }
-    const id = event ? event.id : Date.now();
-    const newEvent = event ? { ...event, title, description, startDate, endDate } : { id, title, description, startDate, endDate, responses: [] };
+    const id = event ? event.id : crypto.randomUUID();
+    const createdAt = event?.createdAt || new Date().toISOString();;
+    const updatedAt = new Date().toISOString();
+    const newEvent = event
+      ? { ...event, id, createdAt, updatedAt, title, description, startDate, endDate }
+      : { id, createdAt, updatedAt, title, description, startDate, endDate, responses: [] };
     event ? onUpdateEvent(newEvent) : onCreateEvent(newEvent);
     navigate(event ? `/events/${event.id}` : `/events/${id}`);
   }

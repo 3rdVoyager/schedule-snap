@@ -13,7 +13,7 @@ import EventEdit from "./pages/EventEdit.jsx";
 import { loadEvents, saveEvents } from "./utils/storage.js";
 
 function App() {
-  const [events, setEvents] = useState(loadEvents());
+  const [events, setEvents] = useState(loadEvents);
   useEffect(() => {
     saveEvents(events);
   }, [events]);

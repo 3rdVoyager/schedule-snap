@@ -20,6 +20,22 @@
   font-size: 1.1rem;
 }
 
+.event-overview-header a {
+  align-self: flex-start;
+}
+
+.event-overview-header-dates {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.event-overview-header-dates .event-overview-header-date {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
 .event-details {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
