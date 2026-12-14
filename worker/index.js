@@ -271,8 +271,7 @@ export default {
       if (
         typeof participantName !== "string" ||
         !participantName.trim() ||
-        !Array.isArray(times) ||
-        times.length === 0
+        !Array.isArray(times)
       ) {
         return createJson({ error: "Invalid response data" }, { status: 400 });
       }
@@ -367,8 +366,7 @@ export default {
       };
 
       if (
-        !Array.isArray(updatedResponse.times) ||
-        updatedResponse.times.length === 0
+        !Array.isArray(updatedResponse.times)
       ) {
         return createJson({ error: "Invalid response data" }, { status: 400 });
       }

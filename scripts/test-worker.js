@@ -32,7 +32,7 @@ async function main() {
     }),
   });
 
-  const eventId = created.event.id;
+  const eventId = event.id;
   console.log("POST /api/events created", eventId);
 
   console.log(
@@ -51,11 +51,11 @@ async function main() {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: participantName,
+      participantName,
       times: ["2026-12-17 9:00 - 10:00"],
     }),
   });
-  const responseId = response.response.id;
+  const responseId = response.id;
   console.log("POST /api/events/:id/responses", response);
 
   console.log("GET /api/events/:id", await request(`/api/events/${eventId}`));

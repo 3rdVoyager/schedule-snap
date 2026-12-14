@@ -15,7 +15,7 @@ async function request(path, options = {}) {
   });
 
   const text = await result.text();
-  let data = null;
+  let data;
 
   try {
     data = text ? JSON.parse(text) : null;
@@ -35,38 +35,40 @@ async function request(path, options = {}) {
   return data;
 }
 
-export async function getEvents() {
+async function getEvents() {
   return await request("/events");
 }
 
-export async function getEvent(id) {
+async function getEvent(id) {
   return await request(`/events/${id}`);
 }
 
-export async function createEvent(payload) {
+async function createEvent(payload) {
   return await request("/events", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
-export async function updateEvent(id, payload) {
+async function updateEvent(id, payload) {
   return await request(`/events/${id}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
   });
 }
 
-export async function createResponse(eventId, payload) {
+async function createResponse(eventId, payload) {
   return await request(`/events/${eventId}/responses`, {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
-export async function updateResponse(eventId, responseId, payload) {
+async function updateResponse(eventId, responseId, payload) {
   return await request(`/events/${eventId}/responses/${responseId}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
   });
 }
+
+export { getEvents, getEvent, createEvent, updateEvent, createResponse, updateResponse };
