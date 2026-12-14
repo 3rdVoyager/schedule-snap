@@ -157,7 +157,29 @@ export default {
         });
       }
 
-      return createJson(eventFromRow(event));
+      const responseRows = await env.DB.prepare(
+        `
+            SELECT id, participant_name, times_json, created_at, updated_at
+            FROM responses
+            WHERE event_id = ?
+            ORDER BY created_at
+        `,
+      )
+        .bind(id)
+        .all();
+
+      const responses = responseRows.results.map((row) => ({
+        id: row.id,
+        name: row.participant_name,
+        times: JSON.parse(row.times_json),
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      }));
+
+      return createJson({
+        ...eventFromRow(event),
+        responses,
+      });
     }
 
     if (
@@ -224,7 +246,9 @@ export default {
         )
         .run();
 
-      const patchedEventFromDb = await env.DB.prepare("SELECT * FROM events WHERE id = ?")
+      const patchedEventFromDb = await env.DB.prepare(
+        "SELECT * FROM events WHERE id = ?",
+      )
         .bind(id)
         .first();
 
