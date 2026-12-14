@@ -7,15 +7,14 @@ import { loadEvents, removeEvent } from "../utils/storage.js";
 function Events() {
   const [events, setEvents] = useState(null);
 
+async function fetchSavedEvents() {
+  const savedEvents = loadEvents();
+
+  return Promise.all(savedEvents.map((event) => getEvent(event.id)));
+}
+
   useEffect(() => {
-    async function loadSavedEvents() {
-      const savedEvents = loadEvents();
-      const loadedEvents = await Promise.all(
-        savedEvents.map((event) => getEvent(event.id)),
-      );
-      setEvents(loadedEvents);
-    }
-    loadSavedEvents();
+    fetchSavedEvents().then(setEvents);
   }, []);
 
   if (!events) {
@@ -29,7 +28,7 @@ function Events() {
     const savedEvent = loadEvents().find((event) => event.id === eventId);
     await deleteEvent(eventId, savedEvent.organizerKey);
     removeEvent(eventId);
-    await loadSavedEvents();
+    await fetchSavedEvents();
   }
   return (
     <main className="events-page">
