@@ -1,0 +1,72 @@
+// const API_URL = "https://schedule-snap-api.workers.dev";
+const API_URL = "http://localhost:8787";
+const api = (path) => `${API_URL}/api${path}`;
+const headers = {
+  "Content-Type": "application/json",
+};
+
+async function request(path, options = {}) {
+  const result = await fetch(api(path), {
+    ...options,
+    headers: {
+      ...(options.body ? headers : {}),
+      ...options.headers,
+    },
+  });
+
+  const text = await result.text();
+  let data = null;
+
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    throw new Error("The server returned invalid JSON");
+  }
+
+  if (!result.ok) {
+    const error = new Error(
+      data?.error || `Request failed with status ${result.status}`,
+    );
+
+    error.status = result.status;
+    throw error;
+  }
+
+  return data;
+}
+
+export async function getEvents() {
+  return await request("/events");
+}
+
+export async function getEvent(id) {
+  return await request(`/events/${id}`);
+}
+
+export async function createEvent(payload) {
+  return await request("/events", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateEvent(id, payload) {
+  return await request(`/events/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function createResponse(eventId, payload) {
+  return await request(`/events/${eventId}/responses`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateResponse(eventId, responseId, payload) {
+  return await request(`/events/${eventId}/responses/${responseId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}

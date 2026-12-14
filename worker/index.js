@@ -66,9 +66,7 @@ export default {
         "SELECT * FROM events ORDER BY created_at DESC",
       ).all();
 
-      return createJson({
-        events: result.results.map((row) => eventFromRow(row)),
-      });
+      return createJson(result.results.map((row) => eventFromRow(row)));
     }
 
     if (
@@ -123,16 +121,14 @@ export default {
 
       return createJson(
         {
-          event: {
-            id,
-            title: title.trim(),
-            description,
-            startDate,
-            endDate,
-            createdAt: now,
-            updatedAt: now,
-            responses: [],
-          },
+          id,
+          title: title.trim(),
+          description,
+          startDate,
+          endDate,
+          createdAt: now,
+          updatedAt: now,
+          responses: [],
         },
         { status: 201 },
       );
@@ -270,11 +266,11 @@ export default {
         );
       }
 
-      const { name, times } = body;
+      const { participantName, times } = body;
 
       if (
-        typeof name !== "string" ||
-        !name.trim() ||
+        typeof participantName !== "string" ||
+        !participantName.trim() ||
         !Array.isArray(times) ||
         times.length === 0
       ) {
@@ -303,7 +299,7 @@ export default {
       const dbHasResponse = await env.DB.prepare(
         "SELECT * FROM responses WHERE event_id = ? AND participant_name = ?",
       )
-        .bind(eventId, name.trim())
+        .bind(eventId, participantName.trim())
         .first();
 
       if (dbHasResponse) {
@@ -321,20 +317,18 @@ export default {
       const result = await env.DB.prepare(
         `INSERT INTO responses (event_id, participant_name, times_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`,
       )
-        .bind(eventId, name.trim(), JSON.stringify(times), now, now)
+        .bind(eventId, participantName.trim(), JSON.stringify(times), now, now)
         .run();
 
       const id = result.meta.last_row_id;
 
       return createJson(
         {
-          response: {
-            id,
-            name: name.trim(),
-            times,
-            createdAt: now,
-            updatedAt: now,
-          },
+          id,
+          name: participantName.trim(),
+          times,
+          createdAt: now,
+          updatedAt: now,
         },
         { status: 201 },
       );
