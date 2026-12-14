@@ -1,7 +1,7 @@
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
 async function getRequestBody(request) {
@@ -57,19 +57,6 @@ export default {
     }
 
     if (
-      request.method === "GET" &&
-      pathParts[0] === "api" &&
-      pathParts[1] === "events" &&
-      pathParts.length === 2
-    ) {
-      const result = await env.DB.prepare(
-        "SELECT * FROM events ORDER BY created_at DESC",
-      ).all();
-
-      return createJson(result.results.map((row) => eventFromRow(row)));
-    }
-
-    if (
       request.method === "POST" &&
       pathParts[0] === "api" &&
       pathParts[1] === "events" &&
@@ -100,12 +87,14 @@ export default {
       }
 
       const id = crypto.randomUUID();
+      const organizerKey = crypto.randomUUID();
       const now = new Date().toISOString();
 
       await env.DB.prepare(
         `
       INSERT INTO events (
         id,
+        organizer_key,
         title,
         description,
         start_date,
@@ -113,15 +102,25 @@ export default {
         created_at,
         updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `,
       )
-        .bind(id, title.trim(), description, startDate, endDate, now, now)
+        .bind(
+          id,
+          organizerKey,
+          title.trim(),
+          description,
+          startDate,
+          endDate,
+          now,
+          now,
+        )
         .run();
 
       return createJson(
         {
           id,
+          organizerKey,
           title: title.trim(),
           description,
           startDate,
@@ -183,6 +182,7 @@ export default {
       pathParts.length === 3
     ) {
       const id = pathParts[2];
+      const organizerKey = request.headers.get("Authorization")?.split(" ")[1];
       const body = await getRequestBody(request);
 
       if (!body) {
@@ -200,6 +200,9 @@ export default {
 
       if (!existingEvent) {
         return createJson({ error: "Event not found" }, { status: 404 });
+      }
+      if (existingEvent.organizer_key !== organizerKey) {
+        return createJson({ error: "Unauthorized" }, { status: 401 });
       }
 
       const patchedEvent = {
@@ -257,6 +260,18 @@ export default {
       pathParts.length === 3
     ) {
       const id = pathParts[2];
+      const organizerKey = request.headers.get("Authorization")?.split(" ")[1];
+      const existingEvent = await env.DB.prepare(
+        "SELECT * FROM events WHERE id = ?",
+      )
+        .bind(id)
+        .first();
+      if (!existingEvent) {
+        return createJson({ error: "Event not found" }, { status: 404 });
+      }
+      if (existingEvent.organizer_key !== organizerKey) {
+        return createJson({ error: "Unauthorized" }, { status: 401 });
+      }
       await env.DB.prepare("DELETE FROM events WHERE id = ?").bind(id).run();
       return createJson({ ok: true });
     }
@@ -377,9 +392,7 @@ export default {
         times: body.times ?? JSON.parse(existingResponse.times_json),
       };
 
-      if (
-        !Array.isArray(updatedResponse.times)
-      ) {
+      if (!Array.isArray(updatedResponse.times)) {
         return createJson({ error: "Invalid response data" }, { status: 400 });
       }
 

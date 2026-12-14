@@ -1,13 +1,21 @@
 import { Link } from "react-router";
 import "../Events.css";
 import { useState, useEffect } from "react";
-import { getEvents, deleteEvent } from "../utils/api.js";
+import { getEvent, deleteEvent } from "../utils/api.js";
+import { loadEvents, removeEvent } from "../utils/storage.js";
 
 function Events() {
   const [events, setEvents] = useState(null);
 
   useEffect(() => {
-    getEvents().then(setEvents);
+    async function loadSavedEvents() {
+      const savedEvents = loadEvents();
+      const loadedEvents = await Promise.all(
+        savedEvents.map((event) => getEvent(event.id)),
+      );
+      setEvents(loadedEvents);
+    }
+    loadSavedEvents();
   }, []);
 
   if (!events) {
@@ -18,8 +26,10 @@ function Events() {
     if (!window.confirm("Delete this event?")) {
       return;
     }
-    await deleteEvent(eventId);
-    setEvents(await getEvents());
+    const savedEvent = loadEvents().find((event) => event.id === eventId);
+    await deleteEvent(eventId, savedEvent.organizerKey);
+    removeEvent(eventId);
+    await loadSavedEvents();
   }
   return (
     <main className="events-page">
@@ -34,7 +44,9 @@ function Events() {
           <ul>
             {events.map((event) => (
               <li key={event.id}>
-                <Link className="saved-event-title" to={`/events/${event.id}`}>{event.title}</Link>
+                <Link className="saved-event-title" to={`/events/${event.id}`}>
+                  {event.title}
+                </Link>
                 <div className="saved-event-actions">
                   <Link
                     to={`/events/${event.id}/edit`}

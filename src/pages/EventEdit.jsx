@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import { getEvent, updateEvent } from "../utils/api.js";
 import "../forms.css";
+import { loadEvents } from "../utils/storage.js";
 
 function EventEdit() {
   const { eventId } = useParams();
@@ -17,7 +18,8 @@ function EventEdit() {
   }
 
   async function onUpdateEvent(updatedEvent) {
-    return await updateEvent(eventId, updatedEvent);
+    const savedEvent = loadEvents().find((event) => event.id === eventId);
+    return await updateEvent(eventId, savedEvent.organizerKey, updatedEvent);
   }
 
   return <EventSetup event={event} onUpdateEvent={onUpdateEvent} />;

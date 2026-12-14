@@ -17,7 +17,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
     event?.startDate || getCurrentDateTime(),
   );
   const [endDate, setEndDate] = useState(
-    event?.endDate || getCurrentDateTime(),
+    event?.endDate || "",
   );
 
   async function handleSubmit(e) {

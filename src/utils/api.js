@@ -49,16 +49,22 @@ async function createEvent(payload) {
   });
 }
 
-async function updateEvent(id, payload) {
+async function updateEvent(id, organizerKey, payload) {
   return await request(`/events/${id}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
+    headers: {
+      "Authorization": `Bearer ${organizerKey}`,
+    },
   });
 }
 
-async function deleteEvent(id) {
+async function deleteEvent(id, organizerKey) {
   return await request(`/events/${id}`, {
     method: "DELETE",
+    headers: {
+      "Authorization": `Bearer ${organizerKey}`,
+    },
   });
 }
 
