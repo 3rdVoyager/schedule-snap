@@ -39,6 +39,17 @@ async function main() {
     await request(`/api/events/${eventId}`),
   );
 
+  console.log(
+    "PATCH /api/events/:id",
+    await request(`/api/events/${eventId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: "Updated title for Worker endpoint test",
+      }),
+    }),
+  );
+
   const participantName = `Endpoint Tester ${Date.now()}`;
   console.log(
     "POST /api/events/:id/responses",
