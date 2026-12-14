@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "test:worker": "node scripts/test-worker.js",
     "preview": "vite preview",
-    "clear:local-db": "npx wrangler d1 execute schedule-snap-db --local --command \"DELETE FROM responses; DELETE FROM events; DELETE FROM sqlite_sequence WHERE name='responses';\" --yes"
+    "clear:local-db": "npx wrangler d1 execute schedule-snap-db --local --command \"DELETE FROM responses; DELETE FROM events; DELETE FROM sqlite_sequence WHERE name='responses';\" --yes",
+    "clear:remote-db": "npx wrangler d1 execute schedule-snap-db --command \"DELETE FROM responses; DELETE FROM events; DELETE FROM sqlite_sequence WHERE name='responses';\" --yes"
   },
   "dependencies": {
     "react": "^19.3.1",
