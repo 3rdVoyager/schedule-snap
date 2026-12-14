@@ -146,6 +146,11 @@
   color: white;
 }
 
+.time-button.selected:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
 .time-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

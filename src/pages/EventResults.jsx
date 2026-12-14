@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
-import MissingEvent from "../components/MissingEvent";
+import { useState, useEffect } from "react";
+import { getEvent } from "../utils/api.js";
 import "../EventResults.css";
 
 function getSlotLevel(count, participantCount) {
@@ -33,12 +34,16 @@ function getSlotPercentage(count, participantCount) {
   return count / participantCount;
 }
 
-function EventResults({ events }) {
+function EventResults() {
   const { eventId } = useParams();
-  const event = events.find((event) => String(event.id) === eventId);
+  const [event, setEvent] = useState(null);
+
+  useEffect(() => {
+    getEvent(eventId).then(setEvent);
+  }, [eventId]);
 
   if (!event) {
-    return <MissingEvent />;
+    return <p>Loading event...</p>;
   }
 
   const slotCounts = {};

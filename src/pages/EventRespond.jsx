@@ -1,79 +1,51 @@
 import { useParams, Link } from "react-router";
-import { useState } from "react";
 import Scheduler from "../components/scheduler/Scheduler";
 import UserInput from "../components/UserInput";
-import MissingEvent from "../components/MissingEvent";
+import { useState, useEffect } from "react";
+import { getEvent, createResponse, updateResponse } from "../utils/api.js";
 
-function EventRespond({ events, setEvents }) {
+function EventRespond() {
   const { eventId } = useParams();
-  const event = events.find((event) => String(event.id) === eventId);
+  const [event, setEvent] = useState(null);
   const [participantName, setParticipantName] = useState("");
+  const [response, setResponse] = useState(null);
+
+  useEffect(() => {
+    getEvent(eventId).then(setEvent);
+  }, [eventId]);
 
   if (!event) {
-    return <MissingEvent />;
+    return <p>Loading event...</p>;
   }
 
-  const startDate = new Date(event.startDate);
-  const endDate = new Date(event.endDate);
-  const hasValidDates =
-    !Number.isNaN(startDate.getTime()) && !Number.isNaN(endDate.getTime());
+  async function handleUserSubmit(name) {
+    const cleanName = name.trim();
 
-  if (!hasValidDates) {
-    return (
-      <main>
-        <h1>Invalid event dates</h1>
-        <p>This event was created with an older date format.</p>
-        <p>Delete it and create a new event to continue.</p>
-        <Link className="button button-primary" to="/events">
-          Back to Events
-        </Link>
-      </main>
+    const existingResponse = event.responses.find(
+      (response) => response.name === cleanName,
     );
+
+    const savedResponse =
+      existingResponse ||
+      (await createResponse(eventId, {
+        participantName: cleanName,
+        times: [],
+      }));
+
+    setResponse(savedResponse);
+    setParticipantName(cleanName);
   }
 
-  const response = event.responses.find(
-    (response) => response.name === participantName,
-  );
-  const selectedTimes = response ? response.times : [];
+  async function handleToggleTime(timeRange) {
+    const updatedTimes = response.times.includes(timeRange)
+      ? response.times.filter((time) => time !== timeRange)
+      : [...response.times, timeRange];
 
-  function updateEvent(updatedEvent) {
-    setEvents((currentEvents) =>
-      currentEvents.map((currentEvent) =>
-        String(currentEvent.id) === eventId ? updatedEvent : currentEvent,
-      ),
-    );
-  }
-
-  function handleUserSubmit(name) {
-    setParticipantName(name);
-    if (!event.responses.find((response) => response.name === name)) {
-      updateEvent({
-        ...event,
-        responses: [...event.responses, { name, times: [] }],
-      });
-    }
-  }
-
-  function handleToggleTime(timeRange) {
-    updateEvent({
-      ...event,
-      responses: event.responses.map((response) => {
-        if (response.name !== participantName) {
-          return response;
-        }
-
-        const isSelected = response.times.includes(timeRange);
-
-        const updatedTimes = isSelected
-          ? response.times.filter((time) => time !== timeRange)
-          : [...response.times, timeRange];
-
-        return {
-          ...response,
-          times: updatedTimes,
-        };
-      }),
+    const updatedResponse = await updateResponse(eventId, response.id, {
+      times: updatedTimes,
     });
+
+    setResponse(updatedResponse);
   }
 
   return (
@@ -87,9 +59,9 @@ function EventRespond({ events, setEvents }) {
             </Link>
           </div>
           <Scheduler
-            startDate={startDate}
-            endDate={endDate}
-            selectedTimes={selectedTimes}
+            startDate={new Date(event.startDate)}
+            endDate={new Date(event.endDate)}
+            selectedTimes={response.times}
             onTimeSelect={handleToggleTime}
           />
         </main>

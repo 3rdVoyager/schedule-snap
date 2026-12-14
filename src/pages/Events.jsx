@@ -1,14 +1,24 @@
 import { Link } from "react-router";
 import "../Events.css";
+import { useState, useEffect } from "react";
+import { getEvents } from "../utils/api.js";
 
-function Events({ events, setEvents }) {
+function Events() {
+  const [events, setEvents] = useState(null);
+
+  useEffect(() => {
+    getEvents().then(setEvents);
+  }, []);
+
+  if (!events) {
+    return <p>Loading events...</p>;
+  }
+
   function onDeleteEvent(eventId) {
     if (!window.confirm("Delete this event?")) {
       return;
     }
-    setEvents((currentEvents) =>
-      currentEvents.filter((event) => event.id !== eventId),
-    );
+    // TODO: Delete event
   }
   return (
     <main className="events-page">

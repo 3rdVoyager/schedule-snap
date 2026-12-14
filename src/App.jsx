@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 import "./variables.css";
 import "./typography.css";
@@ -10,14 +9,8 @@ import EventRespond from "./pages/EventRespond.jsx";
 import EventResults from "./pages/EventResults.jsx";
 import EventNew from "./pages/EventNew.jsx";
 import EventEdit from "./pages/EventEdit.jsx";
-import { loadEvents, saveEvents } from "./utils/storage.js";
 
 function App() {
-  const [events, setEvents] = useState(loadEvents);
-  useEffect(() => {
-    saveEvents(events);
-  }, [events]);
-
   return (
     <Router>
       <Header />
@@ -25,27 +18,27 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route
           path="/events"
-          element={<Events events={events} setEvents={setEvents} />}
+          element={<Events />}
         />
         <Route
           path="/events/new"
-          element={<EventNew setEvents={setEvents} />}
+          element={<EventNew />}
         />
         <Route
           path="/events/:eventId"
-          element={<EventOverview events={events} />}
+          element={<EventOverview />}
         />
         <Route
           path="/events/:eventId/respond"
-          element={<EventRespond events={events} setEvents={setEvents} />}
+          element={<EventRespond />}
         />
         <Route
           path="/events/:eventId/results"
-          element={<EventResults events={events} />}
+          element={<EventResults />}
         />
         <Route
           path="/events/:eventId/edit"
-          element={<EventEdit events={events} setEvents={setEvents} />}
+          element={<EventEdit />}
         />
       </Routes>
     </Router>

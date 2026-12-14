@@ -10,6 +10,7 @@ function getCurrentDateTime() {
 }
 
 function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
+  const navigate = useNavigate();
   const [title, setTitle] = useState(event?.title || "");
   const [description, setDescription] = useState(event?.description || "");
   const [startDate, setStartDate] = useState(
@@ -18,9 +19,8 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
   const [endDate, setEndDate] = useState(
     event?.endDate || getCurrentDateTime(),
   );
-  const navigate = useNavigate();
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     if (!title.trim() || !startDate || !endDate) {
       alert("Please fill in all fields");
@@ -30,14 +30,17 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
       alert("Start date must be before end date");
       return;
     }
-    const id = event ? event.id : crypto.randomUUID();
-    const createdAt = event?.createdAt || new Date().toISOString();;
-    const updatedAt = new Date().toISOString();
-    const newEvent = event
-      ? { ...event, id, createdAt, updatedAt, title, description, startDate, endDate }
-      : { id, createdAt, updatedAt, title, description, startDate, endDate, responses: [] };
-    event ? onUpdateEvent(newEvent) : onCreateEvent(newEvent);
-    navigate(event ? `/events/${event.id}` : `/events/${id}`);
+
+    const newEvent = {
+      title,
+      description,
+      startDate,
+      endDate,
+    };
+
+    const savedEvent = event ? await onUpdateEvent(newEvent) : await onCreateEvent(newEvent);
+
+    navigate(`/events/${savedEvent.id}`);
   }
   return (
     <main className="form-page">
