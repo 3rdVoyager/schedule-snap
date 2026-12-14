@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import "../Events.css";
 import { useState, useEffect } from "react";
-import { getEvents } from "../utils/api.js";
+import { getEvents, deleteEvent } from "../utils/api.js";
 
 function Events() {
   const [events, setEvents] = useState(null);
@@ -14,11 +14,12 @@ function Events() {
     return <p>Loading events...</p>;
   }
 
-  function onDeleteEvent(eventId) {
+  async function onDeleteEvent(eventId) {
     if (!window.confirm("Delete this event?")) {
       return;
     }
-    // TODO: Delete event
+    await deleteEvent(eventId);
+    setEvents(await getEvents());
   }
   return (
     <main className="events-page">

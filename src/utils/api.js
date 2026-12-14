@@ -1,5 +1,4 @@
-// const API_URL = "https://schedule-snap-api.workers.dev";
-const API_URL = "http://localhost:8787";
+const API_URL = import.meta.env.VITE_API_URL;
 const api = (path) => `${API_URL}/api${path}`;
 const headers = {
   "Content-Type": "application/json",
@@ -57,6 +56,12 @@ async function updateEvent(id, payload) {
   });
 }
 
+async function deleteEvent(id) {
+  return await request(`/events/${id}`, {
+    method: "DELETE",
+  });
+}
+
 async function createResponse(eventId, payload) {
   return await request(`/events/${eventId}/responses`, {
     method: "POST",
@@ -71,4 +76,4 @@ async function updateResponse(eventId, responseId, payload) {
   });
 }
 
-export { getEvents, getEvent, createEvent, updateEvent, createResponse, updateResponse };
+export { getEvents, getEvent, createEvent, updateEvent, deleteEvent, createResponse, updateResponse };

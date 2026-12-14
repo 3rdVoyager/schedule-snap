@@ -1,6 +1,6 @@
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
@@ -247,6 +247,18 @@ export default {
       }
 
       return createJson(eventFromRow(patchedEventFromDb));
+    }
+
+    if (
+      request.method === "DELETE" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts[2] &&
+      pathParts.length === 3
+    ) {
+      const id = pathParts[2];
+      await env.DB.prepare("DELETE FROM events WHERE id = ?").bind(id).run();
+      return createJson({ ok: true });
     }
 
     if (
