@@ -1,9 +1,10 @@
-import EventSetup from "./EventSetup";
+import EventSetup from "../components/EventSetup";
+import { createEvent } from "../utils/api.js";
 import "../forms.css";
 
-function EventNew({ setEvents }) {
-  function onCreateEvent(newEvent) {
-    setEvents((currentEvents) => [...currentEvents, newEvent]);
+function EventNew(){
+  async function onCreateEvent(newEvent) {
+    return await createEvent(newEvent);
   }
   return <EventSetup onCreateEvent={onCreateEvent} />;
 }

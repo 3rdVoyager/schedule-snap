@@ -1,13 +1,18 @@
 import { useParams, Link } from "react-router";
-import MissingEvent from "../components/MissingEvent";
 import "../EventOverview.css";
+import { useState, useEffect } from "react";
+import { getEvent } from "../utils/api.js";
 
-function EventOverview({ events }) {
+function EventOverview() {
   const { eventId } = useParams();
-  const event = events.find((event) => String(event.id) === eventId);
+  const [event, setEvent] = useState(null);
+
+  useEffect(() => {
+    getEvent(eventId).then(setEvent);
+  }, [eventId]);
 
   if (!event) {
-    return <MissingEvent />;
+    return <p>Loading event...</p>;
   }
 
   async function copyResponseLink(eventId) {
