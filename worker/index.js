@@ -1,6 +1,6 @@
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
@@ -158,6 +158,84 @@ export default {
       }
 
       return createJson(eventFromRow(event));
+    }
+
+    if (
+      request.method === "PATCH" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts[2] &&
+      pathParts.length === 3
+    ) {
+      const id = pathParts[2];
+      const body = await getRequestBody(request);
+
+      if (!body) {
+        return createJson(
+          { error: "Request body must be valid JSON" },
+          { status: 400 },
+        );
+      }
+
+      const existingEvent = await env.DB.prepare(
+        "SELECT * FROM events WHERE id = ?",
+      )
+        .bind(id)
+        .first();
+
+      if (!existingEvent) {
+        return new Response("Event not found", {
+          status: 404,
+          headers: corsHeaders,
+        });
+      }
+
+      const patchedEvent = {
+        title: body.title ?? existingEvent.title,
+        description: body.description ?? existingEvent.description,
+        startDate: body.startDate ?? existingEvent.start_date,
+        endDate: body.endDate ?? existingEvent.end_date,
+      };
+
+      if (
+        typeof patchedEvent.title !== "string" ||
+        !patchedEvent.title.trim() ||
+        !patchedEvent.startDate ||
+        !patchedEvent.endDate ||
+        Number.isNaN(new Date(patchedEvent.startDate).getTime()) ||
+        Number.isNaN(new Date(patchedEvent.endDate).getTime()) ||
+        new Date(patchedEvent.startDate) >= new Date(patchedEvent.endDate)
+      ) {
+        return createJson({ error: "Invalid event data" }, { status: 400 });
+      }
+
+      const now = new Date().toISOString();
+
+      await env.DB.prepare(
+        `UPDATE events SET title = ?, description = ?, start_date = ?, end_date = ?, updated_at = ? WHERE id = ?`,
+      )
+        .bind(
+          patchedEvent.title.trim(),
+          patchedEvent.description,
+          patchedEvent.startDate,
+          patchedEvent.endDate,
+          now,
+          id,
+        )
+        .run();
+
+      const patchedEventFromDb = await env.DB.prepare("SELECT * FROM events WHERE id = ?")
+        .bind(id)
+        .first();
+
+      if (!patchedEventFromDb) {
+        return new Response("Event not found", {
+          status: 404,
+          headers: corsHeaders,
+        });
+      }
+
+      return createJson(eventFromRow(patchedEventFromDb));
     }
 
     if (

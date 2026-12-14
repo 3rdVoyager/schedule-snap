@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "test:worker": "node scripts/test-worker.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "clear:local-db": "npx wrangler d1 execute schedule-snap-db --local --command \"DELETE FROM responses; DELETE FROM events; DELETE FROM sqlite_sequence WHERE name='responses';\" --yes"
   },
   "dependencies": {
     "react": "^19.3.1",
