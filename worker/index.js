@@ -151,10 +151,7 @@ export default {
         .first();
 
       if (!event) {
-        return new Response("Not found", {
-          status: 404,
-          headers: corsHeaders,
-        });
+        return createJson({ error: "Event not found" }, { status: 404 });
       }
 
       const responseRows = await env.DB.prepare(
@@ -206,10 +203,7 @@ export default {
         .first();
 
       if (!existingEvent) {
-        return new Response("Event not found", {
-          status: 404,
-          headers: corsHeaders,
-        });
+        return createJson({ error: "Event not found" }, { status: 404 });
       }
 
       const patchedEvent = {
@@ -253,10 +247,7 @@ export default {
         .first();
 
       if (!patchedEventFromDb) {
-        return new Response("Event not found", {
-          status: 404,
-          headers: corsHeaders,
-        });
+        return createJson({ error: "Event not found" }, { status: 404 });
       }
 
       return createJson(eventFromRow(patchedEventFromDb));
@@ -306,10 +297,7 @@ export default {
         .first();
 
       if (!dbHasEvent) {
-        return new Response("Event not found", {
-          status: 404,
-          headers: corsHeaders,
-        });
+        return createJson({ error: "Event not found" }, { status: 404 });
       }
 
       const dbHasResponse = await env.DB.prepare(
@@ -319,12 +307,12 @@ export default {
         .first();
 
       if (dbHasResponse) {
-        return new Response(
-          "Response already exists for this event and participant name",
+        return createJson(
           {
-            status: 409,
-            headers: corsHeaders,
+            error:
+              "Response already exists for this event and participant name",
           },
+          { status: 409 },
         );
       }
 
@@ -352,9 +340,82 @@ export default {
       );
     }
 
-    return new Response("Not found", {
-      status: 404,
-      headers: corsHeaders,
-    });
+    if (
+      request.method === "PATCH" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts[2] &&
+      pathParts[3] === "responses" &&
+      pathParts[4] &&
+      pathParts.length === 5
+    ) {
+      const eventId = pathParts[2];
+      const responseId = pathParts[4];
+      const body = await getRequestBody(request);
+      if (!body) {
+        return createJson(
+          { error: "Request body must be valid JSON" },
+          { status: 400 },
+        );
+      }
+      const existingResponse = await env.DB.prepare(
+        "SELECT * FROM responses WHERE event_id = ? AND id = ?",
+      )
+        .bind(eventId, responseId)
+        .first();
+
+      if (!existingResponse) {
+        return createJson({ error: "Response not found" }, { status: 404 });
+      }
+
+      const updatedResponse = {
+        times: body.times ?? JSON.parse(existingResponse.times_json),
+      };
+
+      if (
+        !Array.isArray(updatedResponse.times) ||
+        updatedResponse.times.length === 0
+      ) {
+        return createJson({ error: "Invalid response data" }, { status: 400 });
+      }
+
+      for (const time of updatedResponse.times) {
+        if (typeof time !== "string" || !time.trim()) {
+          return createJson(
+            { error: "Invalid response data" },
+            { status: 400 },
+          );
+        }
+      }
+
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        "UPDATE responses SET times_json = ?, updated_at = ? WHERE event_id = ? AND id = ?",
+      )
+        .bind(JSON.stringify(updatedResponse.times), now, eventId, responseId)
+        .run();
+
+      const updatedResponseFromDb = await env.DB.prepare(
+        "SELECT * FROM responses WHERE event_id = ? AND id = ?",
+      )
+        .bind(eventId, responseId)
+        .first();
+      if (!updatedResponseFromDb) {
+        return createJson({ error: "Response not found" }, { status: 404 });
+      }
+
+      return createJson(
+        {
+          id: updatedResponseFromDb.id,
+          name: updatedResponseFromDb.participant_name,
+          times: JSON.parse(updatedResponseFromDb.times_json),
+          createdAt: updatedResponseFromDb.created_at,
+          updatedAt: updatedResponseFromDb.updated_at,
+        },
+        { status: 200 },
+      );
+    }
+
+    return createJson({ error: "Not found" }, { status: 404 });
   },
 };

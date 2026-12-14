@@ -47,19 +47,27 @@ async function main() {
   );
 
   const participantName = `Endpoint Tester ${Date.now()}`;
-  console.log(
-    "POST /api/events/:id/responses",
-    await request(`/api/events/${eventId}/responses`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: participantName,
-        times: ["2026-12-17 9:00 - 10:00"],
-      }),
+  const response = await request(`/api/events/${eventId}/responses`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: participantName,
+      times: ["2026-12-17 9:00 - 10:00"],
     }),
-  );
+  });
+  const responseId = response.response.id;
+  console.log("POST /api/events/:id/responses", response);
 
   console.log("GET /api/events/:id", await request(`/api/events/${eventId}`));
+
+  console.log(
+    "PATCH /api/events/:id/responses/:responseId",
+    await request(`/api/events/${eventId}/responses/${responseId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ times: ["2026-12-17 10:00 - 11:00"] }),
+    }),
+  );
 }
 
 main().catch((error) => {
