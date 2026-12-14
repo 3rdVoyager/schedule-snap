@@ -4,6 +4,14 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
+async function getRequestBody(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
 function createJson(data, options = {}) {
   return Response.json(data, {
     ...options,
@@ -30,18 +38,30 @@ function eventFromRow(row) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const pathParts = url.pathname.split("/").slice(1);
 
     if (request.method === "OPTIONS") {
       return new Response(null, {
+        status: 204,
         headers: corsHeaders,
       });
     }
 
-    if (url.pathname === "/api/health") {
+    if (
+      request.method === "GET" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "health" &&
+      pathParts.length === 2
+    ) {
       return createJson({ ok: true });
     }
 
-    if (request.method === "GET" && url.pathname === "/api/events") {
+    if (
+      request.method === "GET" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts.length === 2
+    ) {
       const result = await env.DB.prepare(
         "SELECT * FROM events ORDER BY created_at DESC",
       ).all();
@@ -51,12 +71,14 @@ export default {
       });
     }
 
-    if (request.method === "POST" && url.pathname === "/api/events") {
-      let body;
-
-      try {
-        body = await request.json();
-      } catch {
+    if (
+      request.method === "POST" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts.length === 2
+    ) {
+      const body = await getRequestBody(request);
+      if (!body) {
         return createJson(
           { error: "Request body must be valid JSON" },
           { status: 400 },
@@ -110,6 +132,118 @@ export default {
             createdAt: now,
             updatedAt: now,
             responses: [],
+          },
+        },
+        { status: 201 },
+      );
+    }
+
+    if (
+      request.method === "GET" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts[2] &&
+      pathParts.length === 3
+    ) {
+      const id = pathParts[2];
+      const event = await env.DB.prepare("SELECT * FROM events WHERE id = ?")
+        .bind(id)
+        .first();
+
+      if (!event) {
+        return new Response("Not found", {
+          status: 404,
+          headers: corsHeaders,
+        });
+      }
+
+      return createJson(eventFromRow(event));
+    }
+
+    if (
+      request.method === "POST" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
+      pathParts[2] &&
+      pathParts[3] === "responses" &&
+      pathParts.length === 4
+    ) {
+      const eventId = pathParts[2];
+      const body = await getRequestBody(request);
+      if (!body) {
+        return createJson(
+          { error: "Request body must be valid JSON" },
+          { status: 400 },
+        );
+      }
+
+      const { name, times } = body;
+
+      if (
+        typeof name !== "string" ||
+        !name.trim() ||
+        !Array.isArray(times) ||
+        times.length === 0
+      ) {
+        return createJson({ error: "Invalid response data" }, { status: 400 });
+      }
+
+      for (const time of times) {
+        if (typeof time !== "string" || !time.trim()) {
+          return createJson(
+            { error: "Invalid response data" },
+            { status: 400 },
+          );
+        }
+      }
+
+      const dbHasEvent = await env.DB.prepare(
+        "SELECT * FROM events WHERE id = ?",
+      )
+        .bind(eventId)
+        .first();
+
+      if (!dbHasEvent) {
+        return new Response("Event not found", {
+          status: 404,
+          headers: corsHeaders,
+        });
+      }
+
+      const dbHasResponse = await env.DB.prepare(
+        "SELECT * FROM responses WHERE event_id = ? AND participant_name = ?",
+      )
+        .bind(eventId, name.trim())
+        .first();
+
+      if (dbHasResponse) {
+        return new Response(
+          "Response already exists for this event and participant name",
+          {
+            status: 409,
+            headers: corsHeaders,
+          },
+        );
+      }
+
+      const now = new Date().toISOString();
+
+      const result = await env.DB.prepare(
+        `INSERT INTO responses (event_id, participant_name, times_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`,
+      )
+        .bind(eventId, name.trim(), JSON.stringify(times), now, now)
+        .run();
+
+      const id = result.meta.last_row_id;
+
+      return createJson(
+        {
+          response: {
+            id,
+            name: name.trim(),
+            times,
+            createdAt: now,
+            updatedAt: now,
           },
         },
         { status: 201 },
