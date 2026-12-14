@@ -34,10 +34,6 @@ async function main() {
 
   const eventId = created.event.id;
   console.log("POST /api/events created", eventId);
-  console.log(
-    "GET /api/events/:id",
-    await request(`/api/events/${eventId}`),
-  );
 
   console.log(
     "PATCH /api/events/:id",
@@ -62,6 +58,8 @@ async function main() {
       }),
     }),
   );
+
+  console.log("GET /api/events/:id", await request(`/api/events/${eventId}`));
 }
 
 main().catch((error) => {
