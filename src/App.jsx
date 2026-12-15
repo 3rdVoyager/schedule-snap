@@ -9,6 +9,7 @@ import EventRespond from "./pages/EventRespond.jsx";
 import EventResults from "./pages/EventResults.jsx";
 import EventNew from "./pages/EventNew.jsx";
 import EventEdit from "./pages/EventEdit.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
 function App() {
   return (
@@ -16,12 +17,13 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/events/new" element={<EventNew />} />
-        <Route path="/events/:eventId" element={<EventOverview />} />
-        <Route path="/events/:eventId/respond" element={<EventRespond />} />
-        <Route path="/events/:eventId/results" element={<EventResults />} />
-        <Route path="/events/:eventId/edit" element={<EventEdit />} />
+        <Route path="/app" element={<Dashboard />} />
+        <Route path="/app/events" element={<Events />} />
+        <Route path="/app/events/new" element={<EventNew />} />
+        <Route path="/app/events/:eventId" element={<EventOverview />} />
+        <Route path="/app/events/:eventId/respond" element={<EventRespond />} />
+        <Route path="/app/events/:eventId/results" element={<EventResults />} />
+        <Route path="/app/events/:eventId/edit" element={<EventEdit />} />
       </Routes>
     </Router>
   );

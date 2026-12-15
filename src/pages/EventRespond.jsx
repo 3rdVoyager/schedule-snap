@@ -54,7 +54,7 @@ function EventRespond() {
         <main>
           <div className="page-header">
             <h1>{event.title}</h1>
-            <Link className="button button-primary" to={`/events/${eventId}`}>
+            <Link className="button button-primary" to={`/app/events/${eventId}`}>
               Back to Event Overview
             </Link>
           </div>

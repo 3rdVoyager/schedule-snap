@@ -17,7 +17,7 @@ function Home() {
               recommendations in seconds.
             </p>
             <div className="site-buttons">
-              <Link to="/events" className="button button-primary">
+              <Link to="/app/events" className="button button-primary">
                 Create an event
               </Link>
             </div>
@@ -66,7 +66,7 @@ function Home() {
             Create an event in minutes — no accounts, free, and open source.
           </p>
           <div className="site-buttons">
-            <Link to="/events" className="button button-primary">
+            <Link to="/app/events" className="button button-primary">
               Create an event
             </Link>
           </div>

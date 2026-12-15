@@ -16,7 +16,7 @@ function EventOverview() {
   }
 
   async function copyResponseLink(eventId) {
-    const link = `${window.location.origin}/events/${eventId}/respond`;
+    const link = `${window.location.origin}/app/events/${eventId}/respond`;
     await navigator.clipboard.writeText(link);
   }
 
@@ -37,7 +37,7 @@ function EventOverview() {
           </div>
           <p>{event.description || "No description provided."}</p>
         </div>
-        <Link className="button button-secondary" to="/events">
+        <Link className="button button-secondary" to="/app/events">
           Back to Events List
         </Link>
       </div>
@@ -68,19 +68,19 @@ function EventOverview() {
         <div>
           <Link
             className="button button-primary"
-            to={`/events/${eventId}/respond`}
+            to={`/app/events/${eventId}/respond`}
           >
             Respond
           </Link>
           <Link
             className="button button-secondary"
-            to={`/events/${eventId}/results`}
+            to={`/app/events/${eventId}/results`}
           >
             View Results
           </Link>
           <Link
             className="button button-secondary"
-            to={`/events/${eventId}/edit`}
+            to={`/app/events/${eventId}/edit`}
           >
             Edit Event
           </Link>

@@ -36,19 +36,19 @@ function Events() {
         <section className="saved-events">
           <div className="page-header">
             <h1>Your Events</h1>
-            <Link to="/events/new" className="button button-primary">
+            <Link to="/app/events/new" className="button button-primary">
               Create an event
             </Link>
           </div>
           <ul>
             {events.map((event) => (
               <li key={event.id}>
-                <Link className="saved-event-title" to={`/events/${event.id}`}>
+                <Link className="saved-event-title" to={`/app/events/${event.id}`}>
                   {event.title}
                 </Link>
                 <div className="saved-event-actions">
                   <Link
-                    to={`/events/${event.id}/edit`}
+                    to={`/app/events/${event.id}/edit`}
                     className="button button-small button-secondary-outline"
                   >
                     Edit
@@ -60,7 +60,7 @@ function Events() {
                     Delete
                   </button>
                   <Link
-                    to={`/events/${event.id}/results`}
+                    to={`/app/events/${event.id}/results`}
                     className="button button-small button-primary-outline"
                   >
                     View Results
@@ -74,7 +74,7 @@ function Events() {
         <section className="no-events">
           <h2>No events found</h2>
           <p>Create an event to get started.</p>
-          <Link to="/events/new" className="button button-primary">
+          <Link to="/app/events/new" className="button button-primary">
             Create an event
           </Link>
         </section>
