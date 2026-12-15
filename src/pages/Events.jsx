@@ -3,19 +3,34 @@ import "../Events.css";
 import { useState, useEffect } from "react";
 import { getEvent, deleteEvent } from "../utils/api.js";
 import { loadEvents, removeEvent } from "../utils/storage.js";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+
+async function fetchSavedEvents() {
+  const savedEvents = loadEvents();
+
+  return Promise.all(savedEvents.map((event) => getEvent(event.id)));
+}
 
 function Events() {
   const [events, setEvents] = useState(null);
-
-  async function fetchSavedEvents() {
-    const savedEvents = loadEvents();
-
-    return Promise.all(savedEvents.map((event) => getEvent(event.id)));
-  }
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchSavedEvents().then(setEvents);
+    async function loadEvents() {
+      try {
+        const loadedEvents = await fetchSavedEvents();
+        setEvents(loadedEvents);
+      } catch (error) {
+        setError(error);
+      }
+    }
+
+    loadEvents();
   }, []);
+
+  if (error) {
+    return <ErrorMessage error={error} />;
+  }
 
   if (!events) {
     return <p>Loading events...</p>;
@@ -25,10 +40,17 @@ function Events() {
     if (!window.confirm("Delete this event?")) {
       return;
     }
-    const savedEvent = loadEvents().find((event) => event.id === eventId);
-    await deleteEvent(eventId, savedEvent.organizerKey);
-    removeEvent(eventId);
-    await fetchSavedEvents();
+
+    try {
+      const savedEvent = loadEvents().find((event) => event.id === eventId);
+
+      await deleteEvent(eventId, savedEvent.organizerKey);
+      removeEvent(eventId);
+
+      setEvents(await fetchSavedEvents());
+    } catch (error) {
+      setError(error);
+    }
   }
   return (
     <main className="events-page">
@@ -43,7 +65,10 @@ function Events() {
           <ul>
             {events.map((event) => (
               <li key={event.id}>
-                <Link className="saved-event-title" to={`/app/events/${event.id}`}>
+                <Link
+                  className="saved-event-title"
+                  to={`/app/events/${event.id}`}
+                >
                   {event.title}
                 </Link>
                 <div className="saved-event-actions">

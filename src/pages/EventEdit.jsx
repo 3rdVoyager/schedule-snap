@@ -4,14 +4,28 @@ import { useState, useEffect } from "react";
 import { getEvent, updateEvent } from "../utils/api.js";
 import "../forms.css";
 import { loadEvents } from "../utils/storage.js";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
 function EventEdit() {
   const { eventId } = useParams();
   const [event, setEvent] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    getEvent(eventId).then(setEvent);
+    async function loadEvent() {
+      try {
+        const eventFromServer = await getEvent(eventId);
+        setEvent(eventFromServer);
+      } catch (error) {
+        setError(error);
+      }
+    }
+    loadEvent();
   }, [eventId]);
+
+  if (error) {
+    return <ErrorMessage error={error} />;
+  }
 
   if (!event) {
     return <p>Loading event...</p>;

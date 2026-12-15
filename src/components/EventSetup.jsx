@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import ErrorMessage from "./ErrorMessage.jsx";
 import "../forms.css";
 
 function getCurrentDateTime() {
@@ -17,6 +18,11 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
     event?.startDate || getCurrentDateTime(),
   );
   const [endDate, setEndDate] = useState(event?.endDate || "");
+  const [error, setError] = useState(null);
+
+  if (error) {
+    return <ErrorMessage error={error} />;
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -36,11 +42,15 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
       endDate,
     };
 
+    try {
     const savedEvent = event
-      ? await onUpdateEvent(newEvent)
-      : await onCreateEvent(newEvent);
+        ? await onUpdateEvent(newEvent)
+        : await onCreateEvent(newEvent);
 
-    navigate(`/app/events/${savedEvent.id}`);
+      navigate(`/app/events/${savedEvent.id}`);
+    } catch (error) {
+      setError(error);
+    }
   }
   return (
     <main className="form-page">

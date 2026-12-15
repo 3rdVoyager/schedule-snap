@@ -1,16 +1,7 @@
 import { Link } from "react-router";
-import { useState, useEffect } from "react";
-import { saveEvent, loadEvents } from "../utils/storage.js";
-import { getEvent } from "../utils/api.js";
 import "../Dashboard.css";
 
 function Dashboard() {
-  const [events, setEvents] = useState([]);
-
-  useEffect(() => {
-    setEvents(loadEvents());
-  }, []);
-
   return (
     <main className="dashboard-page">
       <header className="dashboard-intro">
