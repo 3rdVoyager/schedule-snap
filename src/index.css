@@ -7,8 +7,17 @@ html {
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% 0%, rgb(20 184 166 / 28%), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 90% 8%, rgb(250 204 21 / 24%), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 70% 55%, rgb(20 184 166 / 18%), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 10% 85%, rgb(250 204 21 / 16%), transparent 55%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   font-family: system-ui, sans-serif;
 }
 

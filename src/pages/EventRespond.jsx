@@ -58,6 +58,7 @@ function EventRespond() {
               Back to Event Overview
             </Link>
           </div>
+          <p>Responding as <strong>{participantName}</strong></p>
           <Scheduler
             startDate={new Date(event.startDate)}
             endDate={new Date(event.endDate)}
@@ -67,7 +68,7 @@ function EventRespond() {
         </main>
       ) : (
         <main className="form-page">
-          <h1>Respond to {event.title}</h1>
+          <h1>{event.title}</h1>
           <UserInput onSubmit={handleUserSubmit} />
         </main>
       )}
