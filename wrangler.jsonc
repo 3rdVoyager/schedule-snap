@@ -1,16 +1,16 @@
 {
-	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "schedule-snap-api",
-	"main": "worker/index.js",
-	"compatibility_date": "2026-12-11",
-	"observability": {
-		"enabled": true,
-	},
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "schedule-snap-db",
-			"database_id": "c154a6eb-278e-46eb-b133-8576d42084c9"
-		}
-	],
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "schedule-snap-api",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "schedule-snap-db",
+      "database_id": "c154a6eb-278e-46eb-b133-8576d42084c9",
+    },
+  ],
 }

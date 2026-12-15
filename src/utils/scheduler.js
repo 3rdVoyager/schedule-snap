@@ -33,7 +33,11 @@ function getDaysInMonth(month, year) {
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
   for (let day = firstDay; day <= lastDay; day.setDate(day.getDate() + 1)) {
-    days.push({ date: new Date(day), key: getDateKey(day), dayOfWeek: day.getDay() });
+    days.push({
+      date: new Date(day),
+      key: getDateKey(day),
+      dayOfWeek: day.getDay(),
+    });
   }
   return days;
 }
@@ -68,4 +72,10 @@ function getWeeksInMonth(month, year) {
   return weeks;
 }
 
-export { getDaysInMonth, parseLocalDate, getDateKey, getDateKeysInRange, getWeeksInMonth };
+export {
+  getDaysInMonth,
+  parseLocalDate,
+  getDateKey,
+  getDateKeysInRange,
+  getWeeksInMonth,
+};

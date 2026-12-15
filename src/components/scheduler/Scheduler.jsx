@@ -6,7 +6,10 @@ import { getDateKey, getDateKeysInRange } from "../../utils/scheduler";
 
 function Scheduler({ startDate, endDate, selectedTimes, onTimeSelect }) {
   const [viewingDate, setViewingDate] = useState(getDateKey(startDate));
-  const [viewingMonth, setViewingMonth] = useState({month: startDate.getMonth(), year: startDate.getFullYear()});
+  const [viewingMonth, setViewingMonth] = useState({
+    month: startDate.getMonth(),
+    year: startDate.getFullYear(),
+  });
   const activeDates = getDateKeysInRange(startDate, endDate);
 
   const onViewingMonthSelect = (month) => {

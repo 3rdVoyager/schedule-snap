@@ -7,11 +7,11 @@ import { loadEvents, removeEvent } from "../utils/storage.js";
 function Events() {
   const [events, setEvents] = useState(null);
 
-async function fetchSavedEvents() {
-  const savedEvents = loadEvents();
+  async function fetchSavedEvents() {
+    const savedEvents = loadEvents();
 
-  return Promise.all(savedEvents.map((event) => getEvent(event.id)));
-}
+    return Promise.all(savedEvents.map((event) => getEvent(event.id)));
+  }
 
   useEffect(() => {
     fetchSavedEvents().then(setEvents);

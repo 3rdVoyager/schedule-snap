@@ -3,7 +3,7 @@ import { createEvent } from "../utils/api.js";
 import { saveEvent } from "../utils/storage.js";
 import "../forms.css";
 
-function EventNew(){
+function EventNew() {
   async function onCreateEvent(newEvent) {
     const event = await createEvent(newEvent);
     saveEvent(event.id, event.organizerKey);

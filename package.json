@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "format": "prettier --write .",
     "test:worker": "node scripts/test-worker.js",
     "preview": "vite preview",
     "clear:local-db": "npx wrangler d1 execute schedule-snap-db --local --command \"DELETE FROM responses; DELETE FROM events; DELETE FROM sqlite_sequence WHERE name='responses';\" --yes",
@@ -26,6 +27,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "prettier": "3.10.3",
     "vite": "^8.4.0",
     "wrangler": "^4.173.1"
   }

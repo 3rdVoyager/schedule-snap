@@ -16,9 +16,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
   const [startDate, setStartDate] = useState(
     event?.startDate || getCurrentDateTime(),
   );
-  const [endDate, setEndDate] = useState(
-    event?.endDate || "",
-  );
+  const [endDate, setEndDate] = useState(event?.endDate || "");
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -38,7 +36,9 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
       endDate,
     };
 
-    const savedEvent = event ? await onUpdateEvent(newEvent) : await onCreateEvent(newEvent);
+    const savedEvent = event
+      ? await onUpdateEvent(newEvent)
+      : await onCreateEvent(newEvent);
 
     navigate(`/events/${savedEvent.id}`);
   }

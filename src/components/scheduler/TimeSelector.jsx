@@ -10,7 +10,13 @@ function isSlotInRange(viewingDate, hour, startDate, endDate) {
   return slotStart >= startDate && slotEnd <= endDate;
 }
 
-function TimeSelector({ viewingDate, startDate, endDate, selectedTimes, onTimeSelect }) {
+function TimeSelector({
+  viewingDate,
+  startDate,
+  endDate,
+  selectedTimes,
+  onTimeSelect,
+}) {
   if (!viewingDate) {
     return <p>Select a date to view available times.</p>;
   }

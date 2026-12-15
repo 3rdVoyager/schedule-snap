@@ -11,7 +11,10 @@ function saveEvent(id, organizerKey) {
 
 function removeEvent(id) {
   const events = loadEvents();
-  localStorage.setItem("events", JSON.stringify(events.filter((event) => event.id !== id)));
+  localStorage.setItem(
+    "events",
+    JSON.stringify(events.filter((event) => event.id !== id)),
+  );
 }
 
 export { loadEvents, saveEvent, removeEvent };

@@ -15,7 +15,7 @@ body {
 main {
   margin: 0 auto;
   max-width: 110rem;
-  padding: 3rem;
+  padding: clamp(2rem, 7vw, 5rem);
   animation: page-enter 500ms ease-out both;
 }
 

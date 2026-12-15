@@ -16,30 +16,12 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route
-          path="/events"
-          element={<Events />}
-        />
-        <Route
-          path="/events/new"
-          element={<EventNew />}
-        />
-        <Route
-          path="/events/:eventId"
-          element={<EventOverview />}
-        />
-        <Route
-          path="/events/:eventId/respond"
-          element={<EventRespond />}
-        />
-        <Route
-          path="/events/:eventId/results"
-          element={<EventResults />}
-        />
-        <Route
-          path="/events/:eventId/edit"
-          element={<EventEdit />}
-        />
+        <Route path="/events" element={<Events />} />
+        <Route path="/events/new" element={<EventNew />} />
+        <Route path="/events/:eventId" element={<EventOverview />} />
+        <Route path="/events/:eventId/respond" element={<EventRespond />} />
+        <Route path="/events/:eventId/results" element={<EventResults />} />
+        <Route path="/events/:eventId/edit" element={<EventEdit />} />
       </Routes>
     </Router>
   );

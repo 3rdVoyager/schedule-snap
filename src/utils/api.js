@@ -54,7 +54,7 @@ async function updateEvent(id, organizerKey, payload) {
     method: "PATCH",
     body: JSON.stringify(payload),
     headers: {
-      "Authorization": `Bearer ${organizerKey}`,
+      Authorization: `Bearer ${organizerKey}`,
     },
   });
 }
@@ -63,7 +63,7 @@ async function deleteEvent(id, organizerKey) {
   return await request(`/events/${id}`, {
     method: "DELETE",
     headers: {
-      "Authorization": `Bearer ${organizerKey}`,
+      Authorization: `Bearer ${organizerKey}`,
     },
   });
 }
@@ -82,4 +82,12 @@ async function updateResponse(eventId, responseId, payload) {
   });
 }
 
-export { getEvents, getEvent, createEvent, updateEvent, deleteEvent, createResponse, updateResponse };
+export {
+  getEvents,
+  getEvent,
+  createEvent,
+  updateEvent,
+  deleteEvent,
+  createResponse,
+  updateResponse,
+};
