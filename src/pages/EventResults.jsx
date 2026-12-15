@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router";
-import { useState, useEffect } from "react";
-import { getEvent } from "../utils/api.js";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+import useEvent from "../hooks/useEvent.js";
 import "../EventResults.css";
 
 function getSlotLevel(count, participantCount) {
@@ -37,26 +36,13 @@ function getSlotPercentage(count, participantCount) {
 
 function EventResults() {
   const { eventId } = useParams();
-  const [event, setEvent] = useState(null);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    async function loadEvent() {
-      try {
-        const eventFromServer = await getEvent(eventId);
-        setEvent(eventFromServer);
-      } catch (error) {
-        setError(error);
-      }
-    }
-    loadEvent();
-  }, [eventId]);
+  const { event, error, loading } = useEvent(eventId);
 
   if (error) {
     return <ErrorMessage error={error} />;
   }
 
-  if (!event) {
+  if (loading) {
     return <p>Loading event...</p>;
   }
 

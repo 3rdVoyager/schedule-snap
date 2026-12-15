@@ -34,23 +34,19 @@ async function request(path, options = {}) {
   return data;
 }
 
-async function getEvents() {
-  return await request("/events");
-}
-
 async function getEvent(id) {
-  return await request(`/events/${id}`);
+  return request(`/events/${id}`);
 }
 
 async function createEvent(payload) {
-  return await request("/events", {
+  return request("/events", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
 async function updateEvent(id, organizerKey, payload) {
-  return await request(`/events/${id}`, {
+  return request(`/events/${id}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
     headers: {
@@ -60,7 +56,7 @@ async function updateEvent(id, organizerKey, payload) {
 }
 
 async function deleteEvent(id, organizerKey) {
-  return await request(`/events/${id}`, {
+  return request(`/events/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${organizerKey}`,
@@ -69,21 +65,20 @@ async function deleteEvent(id, organizerKey) {
 }
 
 async function createResponse(eventId, payload) {
-  return await request(`/events/${eventId}/responses`, {
+  return request(`/events/${eventId}/responses`, {
     method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
 async function updateResponse(eventId, responseId, payload) {
-  return await request(`/events/${eventId}/responses/${responseId}`, {
+  return request(`/events/${eventId}/responses/${responseId}`, {
     method: "PATCH",
     body: JSON.stringify(payload),
   });
 }
 
 export {
-  getEvents,
   getEvent,
   createEvent,
   updateEvent,
