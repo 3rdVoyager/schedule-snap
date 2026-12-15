@@ -11,6 +11,10 @@ button,
     color 150ms ease;
 }
 
+.button-small {
+  padding: 0.25rem 0.75rem;
+}
+
 button {
   background: var(--color-primary);
   color: white;

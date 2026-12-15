@@ -73,6 +73,12 @@ function Events() {
                 </Link>
                 <div className="saved-event-actions">
                   <Link
+                    to={`/app/events/${event.id}/results`}
+                    className="button button-small button-primary-outline"
+                  >
+                    View Results
+                  </Link>
+                  <Link
                     to={`/app/events/${event.id}/edit`}
                     className="button button-small button-secondary-outline"
                   >
@@ -84,12 +90,6 @@ function Events() {
                   >
                     Delete
                   </button>
-                  <Link
-                    to={`/app/events/${event.id}/results`}
-                    className="button button-small button-primary-outline"
-                  >
-                    View Results
-                  </Link>
                 </div>
               </li>
             ))}

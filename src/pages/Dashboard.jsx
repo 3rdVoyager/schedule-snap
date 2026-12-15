@@ -1,7 +1,39 @@
 import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { getEvent } from "../utils/api.js";
+import { loadEvents } from "../utils/storage.js";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 import "../Dashboard.css";
 
 function Dashboard() {
+  const [events, setEvents] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function loadSavedEvents() {
+      try {
+        const savedEvents = loadEvents();
+        const eventDetails = await Promise.all(
+          savedEvents.map((savedEvent) => getEvent(savedEvent.id)),
+        );
+
+        setEvents(eventDetails);
+      } catch (error) {
+        setError(error);
+      }
+    }
+
+    loadSavedEvents();
+  }, []);
+
+  if (error) {
+    return <ErrorMessage error={error} />;
+  }
+
+  if (!events) {
+    return <p>Loading saved events...</p>;
+  }
+
   return (
     <main className="dashboard-page">
       <header className="dashboard-intro">
@@ -56,14 +88,32 @@ function Dashboard() {
         <article className="dashboard-card" id="organizer-section">
           <h2>Your events</h2>
           <p>Events you organize on this device.</p>
-          <ul id="organizer-events-list"></ul>
-          <div id="organizer-empty" className="dashboard-empty" hidden>
-            <p>No events yet.</p>
-            <p>Create a new event or add one with an organizer key.</p>
-            <Link className="button button-primary" to="/app/events/new">
-              Create an event
-            </Link>
-          </div>
+          {events.length > 0 ? (
+            <ul id="organizer-events-list" className="dashboard-event-list">
+              {events.map((event) => (
+                <li className="dashboard-event" key={event.id}>
+                  <div>
+                    <Link
+                      className="dashboard-event-title"
+                      to={`/app/events/${event.id}`}
+                    >
+                      {event.title}
+                    </Link>
+                  </div>
+                  <Link
+                    className="button button-primary-outline button-small"
+                    to={`/app/events/${event.id}`}
+                  >
+                    Open
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div id="organizer-empty" className="dashboard-empty">
+              <p>No saved events found.</p>
+            </div>
+          )}
         </article>
 
         <article className="dashboard-card" id="responses-section">
