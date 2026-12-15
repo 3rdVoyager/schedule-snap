@@ -98,10 +98,11 @@ function Events() {
         </section>
       ) : (
         <section className="no-events">
-          <h2>No events found</h2>
-          <p>Create an event to get started.</p>
+          <h1>No events yet</h1>
+          <p>Create your first event to start finding a time that works for
+            everyone.</p>
           <Link to="/app/events/new" className="button button-primary">
-            Create an event
+            Create your first event
           </Link>
         </section>
       )}

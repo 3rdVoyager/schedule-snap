@@ -22,8 +22,8 @@ body {
 
 main {
   margin: 0 auto;
-  max-width: 110rem;
-  padding: clamp(2rem, 7vw, 5rem);
+  max-width: 120rem;
+  padding: clamp(0.5rem, 4vw, 3rem) clamp(2rem, 7vw, 5rem);
   animation: page-enter 500ms ease-out both;
 }
 
