@@ -9,7 +9,6 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--color-background);
   background-image:
     radial-gradient(ellipse 75% 55% at 15% 0%, rgb(20 184 166 / 28%), transparent 62%),
     radial-gradient(ellipse 60% 50% at 90% 8%, rgb(250 204 21 / 24%), transparent 58%),
