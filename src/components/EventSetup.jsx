@@ -10,7 +10,7 @@ function getCurrentDateTime() {
   return new Date(now.getTime() - offset).toISOString().slice(0, 16);
 }
 
-function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
+function EventSetup({ event, onCreateEvent, onUpdateEvent, successPath }) {
   const navigate = useNavigate();
   const [title, setTitle] = useState(event?.title || "");
   const [description, setDescription] = useState(event?.description || "");
@@ -47,7 +47,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
         ? await onUpdateEvent(newEvent)
         : await onCreateEvent(newEvent);
 
-      navigate(`/app/events/${savedEvent.id}`);
+      navigate(successPath || `/app/events/${savedEvent.id}`);
     } catch (error) {
       setError(error);
     }

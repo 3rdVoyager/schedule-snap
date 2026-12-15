@@ -93,19 +93,17 @@ function Dashboard() {
             <ul id="organizer-events-list" className="dashboard-event-list">
               {events.map((event) => (
                 <li className="dashboard-event" key={event.id}>
-                  <div>
-                    <Link
-                      className="dashboard-event-title"
-                      to={`/app/events/${event.id}`}
-                    >
-                      {event.title}
-                    </Link>
-                  </div>
+                  <Link
+                    className="dashboard-event-title"
+                      to={`/app/events/${event.id}/manage`}
+                  >
+                    {event.title}
+                  </Link>
                   <Link
                     className="button button-primary-outline button-small"
-                    to={`/app/events/${event.id}`}
+                    to={`/app/events/${event.id}/manage`}
                   >
-                    Open
+                    Manage
                   </Link>
                 </li>
               ))}

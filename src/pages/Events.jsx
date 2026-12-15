@@ -68,7 +68,7 @@ function Events() {
               <li key={event.id}>
                 <Link
                   className="saved-event-title"
-                  to={`/app/events/${event.id}`}
+                  to={`/app/events/${event.id}/manage`}
                 >
                   {event.title}
                 </Link>

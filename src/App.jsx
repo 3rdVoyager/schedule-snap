@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import Header from "./components/Header.jsx";
 import Events from "./pages/Events.jsx";
 import EventOverview from "./pages/EventOverview.jsx";
+import EventManage from "./pages/EventManage.jsx";
 import EventRespond from "./pages/EventRespond.jsx";
 import EventResults from "./pages/EventResults.jsx";
 import EventNew from "./pages/EventNew.jsx";
@@ -21,6 +22,7 @@ function App() {
         <Route path="/app/events" element={<Events />} />
         <Route path="/app/events/new" element={<EventNew />} />
         <Route path="/app/events/:eventId" element={<EventOverview />} />
+        <Route path="/app/events/:eventId/manage" element={<EventManage />} />
         <Route path="/app/events/:eventId/respond" element={<EventRespond />} />
         <Route path="/app/events/:eventId/results" element={<EventResults />} />
         <Route path="/app/events/:eventId/edit" element={<EventEdit />} />

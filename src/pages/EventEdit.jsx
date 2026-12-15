@@ -24,7 +24,13 @@ function EventEdit() {
     return updateEvent(eventId, savedEvent.organizerKey, updatedEvent);
   }
 
-  return <EventSetup event={event} onUpdateEvent={onUpdateEvent} />;
+  return (
+    <EventSetup
+      event={event}
+      onUpdateEvent={onUpdateEvent}
+      successPath={`/app/events/${eventId}/manage`}
+    />
+  );
 }
 
 export default EventEdit;
