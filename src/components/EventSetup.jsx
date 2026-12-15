@@ -47,7 +47,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent, successPath }) {
         ? await onUpdateEvent(newEvent)
         : await onCreateEvent(newEvent);
 
-      navigate(successPath || `/app/events/${savedEvent.id}`);
+      navigate(successPath || `/app/events/${savedEvent.id}/manage`);
     } catch (error) {
       setError(error);
     }
