@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import ErrorMessage from "./ErrorMessage.jsx";
+import ErrorState from "./ErrorState.jsx";
 import "../forms.css";
 
 function getCurrentDateTime() {
@@ -21,7 +21,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
   const [error, setError] = useState(null);
 
   if (error) {
-    return <ErrorMessage error={error} />;
+    return <ErrorState error={error} />;
   }
 
   async function handleSubmit(e) {

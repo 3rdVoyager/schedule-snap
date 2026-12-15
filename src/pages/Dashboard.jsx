@@ -2,7 +2,8 @@ import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { getEvent } from "../utils/api.js";
 import { loadEvents } from "../utils/storage.js";
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import ErrorState from "../components/ErrorState.jsx";
+import LoadingState from "../components/LoadingState.jsx";
 import "../Dashboard.css";
 
 function Dashboard() {
@@ -27,11 +28,11 @@ function Dashboard() {
   }, []);
 
   if (error) {
-    return <ErrorMessage error={error} />;
+    return <ErrorState error={error} />;
   }
 
   if (!events) {
-    return <p>Loading saved events...</p>;
+    return <LoadingState message="Loading saved events..." />;
   }
 
   return (

@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
+import LoadingState from "../components/LoadingState.jsx";
 import "../EventResults.css";
 
 function getSlotLevel(count, participantCount) {
@@ -39,11 +40,11 @@ function EventResults() {
   const { event, error, loading } = useEvent(eventId);
 
   if (error) {
-    return <ErrorMessage error={error} />;
+    return <ErrorState error={error} />;
   }
 
   if (loading) {
-    return <p>Loading event...</p>;
+    return <LoadingState message="Loading event..." />;
   }
 
   const slotCounts = {};

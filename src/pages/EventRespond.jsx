@@ -3,8 +3,9 @@ import Scheduler from "../components/scheduler/Scheduler";
 import UserInput from "../components/UserInput";
 import { useState } from "react";
 import { createResponse, updateResponse } from "../utils/api.js";
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
+import LoadingState from "../components/LoadingState.jsx";
 
 function EventRespond() {
   const { eventId } = useParams();
@@ -14,15 +15,15 @@ function EventRespond() {
   const [error, setError] = useState(null);
 
   if (eventError || error) {
-    return <ErrorMessage error={eventError || error} />;
+    return <ErrorState error={eventError || error} />;
   }
 
   if (loading) {
-    return <p>Loading event...</p>;
+    return <LoadingState message="Loading event..." />;
   }
 
   if (!event) {
-    return <ErrorMessage error={new Error("Event not found")} />;
+    return <ErrorState error={new Error("Event not found")} />;
   }
 
   async function handleUserSubmit(name) {

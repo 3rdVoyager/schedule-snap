@@ -3,8 +3,9 @@ import "../EventOverview.css";
 import { loadEvent } from "../utils/storage.js";
 import OrganizerOverview from "../components/OrganizerOverview.jsx";
 import ParticipantOverview from "../components/ParticipantOverview.jsx";
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
+import LoadingState from "../components/LoadingState.jsx";
 
 function EventOverview() {
   const { eventId } = useParams();
@@ -12,11 +13,11 @@ function EventOverview() {
   const organizerKey = loadEvent(eventId)?.organizerKey;
 
   if (error) {
-    return <ErrorMessage error={error} />;
+    return <ErrorState error={error} />;
   }
 
   if (loading) {
-    return <p>Loading event...</p>;
+    return <LoadingState message="Loading event..." />;
   }
 
   return organizerKey ? (

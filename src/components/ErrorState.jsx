@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import "../ErrorMessage.css";
+import "../ErrorState.css";
 
-function ErrorMessage({ error }) {
+function ErrorState({ error }) {
   return (
     <main className="error-page">
       <div className="error-message" role="alert">
@@ -16,4 +16,4 @@ function ErrorMessage({ error }) {
   );
 }
 
-export default ErrorMessage;
+export default ErrorState;

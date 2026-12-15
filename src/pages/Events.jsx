@@ -3,7 +3,8 @@ import "../Events.css";
 import { useState, useEffect } from "react";
 import { getEvent, deleteEvent } from "../utils/api.js";
 import { loadEvents, removeEvent } from "../utils/storage.js";
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import ErrorState from "../components/ErrorState.jsx";
+import LoadingState from "../components/LoadingState.jsx";
 
 async function fetchSavedEvents() {
   const savedEvents = loadEvents();
@@ -29,11 +30,11 @@ function Events() {
   }, []);
 
   if (error) {
-    return <ErrorMessage error={error} />;
+    return <ErrorState error={error} />;
   }
 
   if (!events) {
-    return <p>Loading events...</p>;
+    return <LoadingState message="Loading events..." />;
   }
 
   async function onDeleteEvent(eventId) {
