@@ -29,7 +29,7 @@ function Header() {
       </nav>
     </header>
   ) : (
-    <header>
+    <header className="site-header">
       <div className="brand">
         <Link to="/">
           <img src="/favicon/logo.png" alt="Schedule Snap Logo" />

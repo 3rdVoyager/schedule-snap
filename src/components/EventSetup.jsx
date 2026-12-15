@@ -40,7 +40,7 @@ function EventSetup({ event, onCreateEvent, onUpdateEvent }) {
       ? await onUpdateEvent(newEvent)
       : await onCreateEvent(newEvent);
 
-    navigate(`/events/${savedEvent.id}`);
+    navigate(`/app/events/${savedEvent.id}`);
   }
   return (
     <main className="form-page">
