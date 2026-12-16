@@ -1,11 +1,13 @@
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import "../EventOverview.css";
 import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
 import LoadingState from "../components/LoadingState.jsx";
+import { removeEvent } from "../utils/storage.js";
 
 function EventOverview() {
   const { eventId } = useParams();
+  const navigate = useNavigate();
   const { event, error, loading } = useEvent(eventId);
 
   if (error) {
