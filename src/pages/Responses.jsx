@@ -57,19 +57,14 @@ function Responses() {
             <h1>Your Responses</h1>
           </div>
           <ul>
-            {responses.map(({ event, response, participantName, responseId }) => (
+            {responses.map(({ event, response, responseId }) => (
               <li key={`${event.id}-${responseId}`}>
-                <div>
-                  <Link
-                    className="saved-response-title"
-                    to={`/app/events/${event.id}`}
-                  >
-                    {event.title}
-                  </Link>
-                  <p>
-                    Responding as <strong>{participantName}</strong>
-                  </p>
-                </div>
+                <Link
+                  className="saved-response-title"
+                  to={`/app/events/${event.id}`}
+                >
+                  {event.title}
+                </Link>
                 <div className="saved-response-actions">
                   <span>
                     {response?.times?.length ?? 0} available{" "}
