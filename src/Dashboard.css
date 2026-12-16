@@ -14,9 +14,10 @@
 
 .dashboard-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-bottom: 1.25rem;
+  max-width: 42rem;
 }
 
 .dashboard-saved {
@@ -109,8 +110,7 @@
 }
 
 @media (max-width: 46rem) {
-  .dashboard-actions,
-  .dashboard-saved {
+  .dashboard-actions {
     grid-template-columns: 1fr;
   }
 }
