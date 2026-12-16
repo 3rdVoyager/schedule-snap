@@ -65,6 +65,12 @@
     border-bottom: 1px solid var(--color-border);
   }
 
+  .app-sidebar .brand {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
   .app-sidebar .nav-links {
     width: auto;
     flex-direction: row;

@@ -22,4 +22,45 @@ function removeEvent(id) {
   );
 }
 
-export { loadEvents, loadEvent, saveEvent, removeEvent };
+function loadResponses() {
+  const storedResponses = localStorage.getItem("responses");
+  return storedResponses ? JSON.parse(storedResponses) : [];
+}
+
+function loadResponse(eventId, participantName) {
+  return loadResponses().find(
+    (response) =>
+      response.eventId === eventId &&
+      response.participantName === participantName,
+  );
+}
+
+function saveResponse(eventId, responseId, participantName) {
+  const responses = loadResponses().filter(
+    (response) =>
+      response.eventId !== eventId ||
+      response.participantName !== participantName,
+  );
+
+  responses.push({ eventId, responseId, participantName });
+  localStorage.setItem("responses", JSON.stringify(responses));
+}
+
+function removeResponse(eventId) {
+  const responses = loadResponses();
+  localStorage.setItem(
+    "responses",
+    JSON.stringify(responses.filter((response) => response.eventId !== eventId)),
+  );
+}
+
+export {
+  loadEvents,
+  loadEvent,
+  saveEvent,
+  removeEvent,
+  loadResponses,
+  loadResponse,
+  saveResponse,
+  removeResponse,
+};

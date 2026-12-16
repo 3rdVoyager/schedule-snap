@@ -6,6 +6,7 @@ import { createResponse, updateResponse } from "../utils/api.js";
 import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
 import LoadingState from "../components/LoadingState.jsx";
+import { saveResponse } from "../utils/storage.js";
 
 function EventRespond() {
   const { eventId } = useParams();
@@ -39,6 +40,7 @@ function EventRespond() {
           times: [],
         }));
 
+      saveResponse(eventId, savedResponse.id, cleanName);
       setResponse(savedResponse);
       setParticipantName(cleanName);
     } catch (error) {

@@ -24,6 +24,9 @@ function AppSidebar() {
         <Link className="nav-link" to="/app/events">
           Events
         </Link>
+        <Link className="nav-link" to="/app/responses">
+          Responses
+        </Link>
       </nav>
     </aside>
   );
