@@ -70,9 +70,9 @@ function JoinedEventsList() {
     return (
       <EmptyState
         title="No joined events yet"
-        message="Open an event link or paste an event ID into the dashboard to see it here."
-        actionLabel="Go to Dashboard"
-        actionTo="/app"
+        message="Join an event to see it here."
+        actionLabel="Join an event"
+        actionTo="/app/join"
       />
     );
   }
