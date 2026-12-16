@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import "../Responses.css";
+import "../Events.css";
 import { getEvent } from "../utils/api.js";
 import { loadEvents } from "../utils/storage.js";
 import ErrorState from "./ErrorState.jsx";
@@ -54,22 +54,34 @@ function JoinedEventsList() {
   }
 
   return (
-    <section className="saved-responses">
+    <section className="saved-events">
       <ul>
         {events.map(({ event, id }) => (
           <li key={id}>
             <Link
-              className="saved-response-title"
+              className="saved-event-title"
               to={`/app/events/${event.id}`}
             >
               {event.title}
             </Link>
-            <div className="saved-response-actions">
+            <div className="saved-event-actions">
+              <Link
+                to={`/app/events/${event.id}`}
+                className="button button-small button-secondary-outline"
+              >
+                View
+              </Link>
               <Link
                 to={`/app/events/${event.id}/respond`}
-                className="button button-small button-primary-outline"
+                className="button button-small button-secondary-outline"
               >
                 Respond
+              </Link>
+              <Link
+                to={`/app/events/${event.id}/results`}
+                className="button button-small button-secondary-outline"
+              >
+                Results
               </Link>
             </div>
           </li>

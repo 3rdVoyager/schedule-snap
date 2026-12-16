@@ -75,16 +75,22 @@ function ManagedEventsList() {
             </Link>
             <div className="saved-event-actions">
               <Link
-                to={`/app/events/${event.id}/results`}
-                className="button button-small button-primary-outline"
+                to={`/app/events/${event.id}`}
+                className="button button-small button-secondary-outline"
               >
-                View Results
+                View
               </Link>
               <Link
                 to={`/app/events/${event.id}/edit`}
                 className="button button-small button-secondary-outline"
               >
                 Edit
+              </Link>
+              <Link
+                to={`/app/events/${event.id}/results`}
+                className="button button-small button-secondary-outline"
+              >
+                Results
               </Link>
               <button
                 onClick={() => onDeleteEvent(event.id)}
