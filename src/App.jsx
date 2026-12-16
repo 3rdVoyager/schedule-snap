@@ -13,6 +13,7 @@ import EventResults from "./pages/EventResults.jsx";
 import EventNew from "./pages/EventNew.jsx";
 import EventEdit from "./pages/EventEdit.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import ManageAccess from "./pages/ManageAccess.jsx";
 import Settings from "./pages/Settings.jsx";
 
 function AppLayout() {
@@ -31,6 +32,7 @@ function AppLayout() {
           <Route path="/" element={<Home />} />
           <Route path="/app" element={<Dashboard />} />
           <Route path="/app/events" element={<Events />} />
+          <Route path="/app/manage" element={<ManageAccess />} />
           <Route path="/app/settings" element={<Settings />} />
           <Route path="/app/events/new" element={<EventNew />} />
           <Route path="/app/events/:eventId" element={<EventOverview />} />

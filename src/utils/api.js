@@ -38,6 +38,14 @@ async function getEvent(id) {
   return request(`/events/${id}`);
 }
 
+async function getManagedEvent(organizerKey) {
+  return request("/events/managed", {
+    headers: {
+      Authorization: `Bearer ${organizerKey}`,
+    },
+  });
+}
+
 async function createEvent(payload) {
   return request("/events", {
     method: "POST",
@@ -80,6 +88,7 @@ async function updateResponse(eventId, responseId, payload) {
 
 export {
   getEvent,
+  getManagedEvent,
   createEvent,
   updateEvent,
   deleteEvent,

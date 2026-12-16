@@ -35,6 +35,10 @@ function EventManage() {
     await navigator.clipboard.writeText(link);
   }
 
+  async function copyOrganizerKey() {
+    await navigator.clipboard.writeText(savedEvent.organizerKey);
+  }
+
   async function onDeleteEvent() {
     if (!window.confirm("Delete this event?")) {
       return;
@@ -114,17 +118,40 @@ function EventManage() {
         </div>
       </section>
 
-      <section className="event-share">
-        <div>
-          <h2>Share this event</h2>
-          <p>
-            Send this link to participants so they can respond to the event.
-          </p>
-        </div>
-        <button className="button button-primary" onClick={copyResponseLink}>
-          Copy Link
-        </button>
-      </section>
+      <div className="manage-sharing">
+        <section className="event-share">
+          <div>
+            <h2>Share this event</h2>
+            <p>
+              Send this link to participants so they can respond to the event. Or copy the code below to share with participants.
+            </p>
+            <code>{savedEvent.id}</code>
+          </div>
+          <button
+            className="button button-primary-outline"
+            onClick={copyResponseLink}
+          >
+            Copy Link
+          </button>
+        </section>
+
+        <section className="organizer-key" aria-label="Organizer key">
+          <div>
+            <h2>Organizer key</h2>
+            <p>
+              <strong>Keep this key private.</strong> Anyone with it can manage
+              or delete this event.
+            </p>
+            <code>{savedEvent.organizerKey}</code>
+          </div>
+          <button
+            className="button button-secondary-outline"
+            onClick={copyOrganizerKey}
+          >
+            Copy Key
+          </button>
+        </section>
+      </div>
 
       <section className="danger-zone">
         <div>

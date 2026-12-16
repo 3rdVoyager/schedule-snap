@@ -33,6 +33,12 @@ function AppSidebar() {
           </span>
           Events
         </NavLink>
+        <NavLink className="nav-link" to="/app/manage" end>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            key
+          </span>
+          Manage Event
+        </NavLink>
         <NavLink className="nav-link settings-nav-link" to="/app/settings" end>
           <span className="material-symbols-outlined" aria-hidden="true">
             settings
