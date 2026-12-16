@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "../Dashboard.css";
 
 function Dashboard() {
@@ -6,48 +7,33 @@ function Dashboard() {
       <header className="dashboard-intro">
         <h1>Dashboard</h1>
         <p>
-          Join an event, manage one you organize, or pick up where you left off.
+          Create and manage your scheduling events from one place.
         </p>
       </header>
 
       <section className="dashboard-actions" aria-label="Event actions">
         <article className="dashboard-card">
-          <h2>Join an event</h2>
-          <p>Enter the event code from your organizer.</p>
-          <form id="join-form" className="dashboard-form">
-            <label htmlFor="join-code-input">Event code</label>
-            <input
-              id="join-code-input"
-              className="dashboard-input"
-              name="code"
-              inputMode="numeric"
-              maxLength="11"
-              autoComplete="off"
-              placeholder="12345678"
-            />
-            <button type="submit" className="button-primary-outline">
-              Continue
-            </button>
-          </form>
+          <h2>Create an event</h2>
+          <p>Set up a new availability poll and share it with participants.</p>
+          <Link to="/app/events/new" className="button button-primary">
+            Create Event
+          </Link>
         </article>
 
         <article className="dashboard-card">
-          <h2>Manage an event</h2>
-          <p>Paste your organizer key to open an event you organize.</p>
-          <form id="add-organizer-form" className="dashboard-form">
-            <label htmlFor="organizer-key-input">Organizer key</label>
-            <input
-              id="organizer-key-input"
-              className="dashboard-input"
-              name="organizerKey"
-              autoComplete="off"
-              spellCheck="false"
-              placeholder="Paste your organizer key"
-            />
-            <button type="submit" className="button-primary-outline">
-              Continue
-            </button>
-          </form>
+          <h2>Manage your events</h2>
+          <p>View and update the events you have created on this device.</p>
+          <Link to="/app/events" className="button button-primary-outline">
+            View Events
+          </Link>
+        </article>
+
+        <article className="dashboard-card">
+          <h2>Review your responses</h2>
+          <p>Return to availability responses you have submitted.</p>
+          <Link to="/app/responses" className="button button-primary-outline">
+            View Responses
+          </Link>
         </article>
       </section>
     </main>
