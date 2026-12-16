@@ -59,9 +59,6 @@ function Events() {
         <section className="saved-events">
           <div className="page-header">
             <h1>Your Events</h1>
-            <Link to="/app/events/new" className="button button-primary">
-              Create an event
-            </Link>
           </div>
           <ul>
             {events.map((event) => (
