@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getEvent } from "../utils/api.js";
+import { saveEvent } from "../utils/storage.js";
 
 function useEvent(eventId) {
   const [event, setEvent] = useState(null);
@@ -18,6 +19,7 @@ function useEvent(eventId) {
         const eventFromServer = await getEvent(eventId);
 
         if (active) {
+          saveEvent(eventId);
           setEvent(eventFromServer);
         }
       } catch (error) {

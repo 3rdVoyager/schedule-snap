@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import "../Responses.css";
 import { getEvent } from "../utils/api.js";
-import { loadResponses } from "../utils/storage.js";
+import { loadEvents } from "../utils/storage.js";
 import ErrorState from "./ErrorState.jsx";
 import LoadingState from "./LoadingState.jsx";
 import EmptyState from "./EmptyState.jsx";
 
 async function fetchJoinedEvents() {
-  const savedResponses = loadResponses();
+  const savedEvents = loadEvents().filter((event) => !event.organizerKey);
 
   return Promise.all(
-    savedResponses.map(async (savedResponse) => ({
-      ...savedResponse,
-      event: await getEvent(savedResponse.eventId),
+    savedEvents.map(async (savedEvent) => ({
+      ...savedEvent,
+      event: await getEvent(savedEvent.id),
     })),
   );
 }
@@ -56,8 +56,8 @@ function JoinedEventsList() {
   return (
     <section className="saved-responses">
       <ul>
-        {events.map(({ event, responseId }) => (
-          <li key={`${event.id}-${responseId}`}>
+        {events.map(({ event, id }) => (
+          <li key={id}>
             <Link
               className="saved-response-title"
               to={`/app/events/${event.id}`}

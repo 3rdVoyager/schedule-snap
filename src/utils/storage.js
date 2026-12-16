@@ -8,9 +8,15 @@ function loadEvent(id) {
 }
 
 function saveEvent(id, organizerKey) {
+  const existingEvent = loadEvent(id);
   const events = loadEvents().filter((event) => event.id !== id);
+  const savedEvent = { ...existingEvent, id };
 
-  events.push({ id, organizerKey });
+  if (organizerKey !== undefined) {
+    savedEvent.organizerKey = organizerKey;
+  }
+
+  events.push(savedEvent);
   localStorage.setItem("events", JSON.stringify(events));
 }
 
@@ -19,38 +25,6 @@ function removeEvent(id) {
   localStorage.setItem(
     "events",
     JSON.stringify(events.filter((event) => event.id !== id)),
-  );
-}
-
-function loadResponses() {
-  const storedResponses = localStorage.getItem("responses");
-  return storedResponses ? JSON.parse(storedResponses) : [];
-}
-
-function loadResponse(eventId, participantName) {
-  return loadResponses().find(
-    (response) =>
-      response.eventId === eventId &&
-      response.participantName === participantName,
-  );
-}
-
-function saveResponse(eventId, responseId, participantName) {
-  const responses = loadResponses().filter(
-    (response) =>
-      response.eventId !== eventId ||
-      response.participantName !== participantName,
-  );
-
-  responses.push({ eventId, responseId, participantName });
-  localStorage.setItem("responses", JSON.stringify(responses));
-}
-
-function removeResponse(eventId) {
-  const responses = loadResponses();
-  localStorage.setItem(
-    "responses",
-    JSON.stringify(responses.filter((response) => response.eventId !== eventId)),
   );
 }
 
@@ -70,10 +44,6 @@ export {
   loadEvent,
   saveEvent,
   removeEvent,
-  loadResponses,
-  loadResponse,
-  saveResponse,
-  removeResponse,
   loadSettings,
   saveSettings,
 };

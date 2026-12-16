@@ -30,15 +30,31 @@
   margin-top: 0;
 }
 
-.dashboard-card .button {
-  margin-top: 1rem;
+.dashboard-form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
 }
 
-.dashboard-info {
-  max-width: 42rem;
+.dashboard-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
 }
 
-.dashboard-info p {
-  margin-bottom: 0;
-  color: var(--color-muted);
+.dashboard-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
+
+.dashboard-form-error {
+  margin: 0.25rem 0;
+  color: var(--color-accent-dark);
+  font-size: 0.9rem;
+}
+

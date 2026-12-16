@@ -8,7 +8,7 @@ import LoadingState from "./LoadingState.jsx";
 import EmptyState from "./EmptyState.jsx";
 
 async function fetchManagedEvents() {
-  const savedEvents = loadEvents();
+  const savedEvents = loadEvents().filter((event) => event.organizerKey);
   return Promise.all(savedEvents.map((event) => getEvent(event.id)));
 }
 
