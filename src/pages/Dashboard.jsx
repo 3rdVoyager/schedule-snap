@@ -4,11 +4,8 @@ import "../Dashboard.css";
 function Dashboard() {
   return (
     <main className="dashboard-page">
-      <header className="dashboard-intro">
+      <header className="page-header">
         <h1>Dashboard</h1>
-        <p>
-          Create and manage your scheduling events from one place.
-        </p>
       </header>
 
       <section className="dashboard-actions" aria-label="Event actions">

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import "../Navigation.css";
 import "../AppSidebar.css";
 
@@ -21,30 +21,30 @@ function AppSidebar() {
           </span>
           Create Event
         </Link>
-        <Link className="nav-link" to="/app">
+        <NavLink className="nav-link" to="/app" end>
           <span className="material-symbols-outlined" aria-hidden="true">
             dashboard
           </span>
           Dashboard
-        </Link>
-        <Link className="nav-link" to="/app/events">
+        </NavLink>
+        <NavLink className="nav-link" to="/app/events" end>
           <span className="material-symbols-outlined" aria-hidden="true">
             event
           </span>
           Events
-        </Link>
-        <Link className="nav-link" to="/app/responses">
+        </NavLink>
+        <NavLink className="nav-link" to="/app/responses" end>
           <span className="material-symbols-outlined" aria-hidden="true">
             forum
           </span>
           Responses
-        </Link>
-        <Link className="nav-link settings-nav-link" to="/app/settings">
+        </NavLink>
+        <NavLink className="nav-link settings-nav-link" to="/app/settings" end>
           <span className="material-symbols-outlined" aria-hidden="true">
             settings
           </span>
           Settings
-        </Link>
+        </NavLink>
       </nav>
     </aside>
   );
