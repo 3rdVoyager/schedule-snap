@@ -31,8 +31,8 @@ function removeEvent(id) {
 function loadSettings() {
   const storedSettings = localStorage.getItem("settings");
   return storedSettings
-    ? { theme: "light", ...JSON.parse(storedSettings) }
-    : { theme: "light" };
+    ? { theme: "light", tutorialCompleted: false, ...JSON.parse(storedSettings) }
+    : { theme: "light", tutorialCompleted: false };
 }
 
 function saveSettings(settings) {
