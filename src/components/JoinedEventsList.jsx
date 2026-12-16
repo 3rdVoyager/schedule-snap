@@ -11,11 +11,22 @@ async function fetchJoinedEvents() {
   const savedEvents = loadEvents().filter((event) => !event.organizerKey);
 
   return Promise.all(
-    savedEvents.map(async (savedEvent) => ({
-      ...savedEvent,
-      event: await getEvent(savedEvent.id),
-    })),
-  );
+    savedEvents.map(async (savedEvent) => {
+      try {
+        return {
+          ...savedEvent,
+          event: await getEvent(savedEvent.id),
+        };
+      } catch (error) {
+        if (error.status === 404) {
+          removeEvent(savedEvent.id);
+          return null;
+        }
+
+        throw error;
+      }
+    }),
+  ).then((events) => events.filter(Boolean));
 }
 
 function JoinedEventsList() {

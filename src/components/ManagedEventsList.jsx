@@ -9,7 +9,22 @@ import EmptyState from "./EmptyState.jsx";
 
 async function fetchManagedEvents() {
   const savedEvents = loadEvents().filter((event) => event.organizerKey);
-  return Promise.all(savedEvents.map((event) => getEvent(event.id)));
+  const events = await Promise.all(
+    savedEvents.map(async (savedEvent) => {
+      try {
+        return await getEvent(savedEvent.id);
+      } catch (error) {
+        if (error.status === 404) {
+          removeEvent(savedEvent.id);
+          return null;
+        }
+
+        throw error;
+      }
+    }),
+  );
+
+  return events.filter(Boolean);
 }
 
 function ManagedEventsList() {
