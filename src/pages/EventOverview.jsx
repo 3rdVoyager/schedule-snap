@@ -22,7 +22,7 @@ function EventOverview() {
         <div>
           <h1>{event.title}</h1>
         </div>
-        <Link className="button button-secondary" to="/app/events?tab=joined">
+        <Link className="button button-primary" to="/app/events?tab=joined">
           All Events
         </Link>
       </div>
@@ -66,13 +66,13 @@ function EventOverview() {
         <h2>Actions</h2>
         <div>
           <Link
-            className="button button-primary"
+            className="button button-secondary-outline"
             to={`/app/events/${event.id}/respond`}
           >
             Respond
           </Link>
           <Link
-            className="button button-secondary"
+            className="button button-secondary-outline"
             to={`/app/events/${event.id}/results`}
           >
             View Results

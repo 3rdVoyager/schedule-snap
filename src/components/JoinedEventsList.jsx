@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import "../Events.css";
 import { getEvent } from "../utils/api.js";
-import { loadEvents } from "../utils/storage.js";
+import { loadEvents, removeEvent } from "../utils/storage.js";
 import ErrorState from "./ErrorState.jsx";
 import LoadingState from "./LoadingState.jsx";
 import EmptyState from "./EmptyState.jsx";
@@ -42,11 +42,25 @@ function JoinedEventsList() {
     return <LoadingState message="Loading joined events..." />;
   }
 
+  async function onRemoveEvent(eventId) {
+    if (!window.confirm("Remove this event?")) {
+      return;
+    }
+
+    try {
+      const savedEvent = loadEvents().find((event) => event.id === eventId);
+      removeEvent(eventId);
+      setEvents(await fetchJoinedEvents());
+    } catch (error) {
+      setError(error);
+    }
+  }
+
   if (events.length === 0) {
     return (
       <EmptyState
         title="No joined events yet"
-        message="Join an event and submit your availability to see it here."
+        message="Open an event link or paste an event ID into the dashboard to see it here."
         actionLabel="Go to Dashboard"
         actionTo="/app"
       />
@@ -58,10 +72,7 @@ function JoinedEventsList() {
       <ul>
         {events.map(({ event, id }) => (
           <li key={id}>
-            <Link
-              className="saved-event-title"
-              to={`/app/events/${event.id}`}
-            >
+            <Link className="saved-event-title" to={`/app/events/${event.id}`}>
               {event.title}
             </Link>
             <div className="saved-event-actions">
@@ -83,6 +94,12 @@ function JoinedEventsList() {
               >
                 Results
               </Link>
+              <button
+                onClick={() => onRemoveEvent(event.id)}
+                className="button button-small button-secondary-outline"
+              >
+                Remove
+              </button>
             </div>
           </li>
         ))}

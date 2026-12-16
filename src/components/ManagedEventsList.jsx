@@ -75,10 +75,10 @@ function ManagedEventsList() {
             </Link>
             <div className="saved-event-actions">
               <Link
-                to={`/app/events/${event.id}`}
+                to={`/app/events/${event.id}/manage`}
                 className="button button-small button-secondary-outline"
               >
-                View
+                Manage
               </Link>
               <Link
                 to={`/app/events/${event.id}/edit`}
