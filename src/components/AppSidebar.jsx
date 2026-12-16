@@ -27,17 +27,11 @@ function AppSidebar() {
           </span>
           Dashboard
         </NavLink>
-        <NavLink className="nav-link" to="/app/events" end>
+        <NavLink className="nav-link" to="/app/events">
           <span className="material-symbols-outlined" aria-hidden="true">
             event
           </span>
           Events
-        </NavLink>
-        <NavLink className="nav-link" to="/app/responses" end>
-          <span className="material-symbols-outlined" aria-hidden="true">
-            forum
-          </span>
-          Responses
         </NavLink>
         <NavLink className="nav-link settings-nav-link" to="/app/settings" end>
           <span className="material-symbols-outlined" aria-hidden="true">

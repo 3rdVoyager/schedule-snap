@@ -6,7 +6,6 @@ import { loadSettings } from "./utils/storage.js";
 import Home from "./pages/Home.jsx";
 import Navigation from "./components/Navigation.jsx";
 import Events from "./pages/Events.jsx";
-import Responses from "./pages/Responses.jsx";
 import EventOverview from "./pages/EventOverview.jsx";
 import EventManage from "./pages/EventManage.jsx";
 import EventRespond from "./pages/EventRespond.jsx";
@@ -32,7 +31,6 @@ function AppLayout() {
           <Route path="/" element={<Home />} />
           <Route path="/app" element={<Dashboard />} />
           <Route path="/app/events" element={<Events />} />
-          <Route path="/app/responses" element={<Responses />} />
           <Route path="/app/settings" element={<Settings />} />
           <Route path="/app/events/new" element={<EventNew />} />
           <Route path="/app/events/:eventId" element={<EventOverview />} />

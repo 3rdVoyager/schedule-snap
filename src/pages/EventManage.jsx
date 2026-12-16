@@ -37,7 +37,7 @@ function EventManage() {
         <div>
           <h1>{event.title}</h1>
         </div>
-        <Link className="button button-secondary" to="/app/events">
+        <Link className="button button-secondary" to="/app/events?tab=managed">
           All Events
         </Link>
       </div>

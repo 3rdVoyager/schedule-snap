@@ -1,0 +1,24 @@
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  padding: 0.7rem 1rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 0.5rem 0.5rem 0 0;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.tab:hover {
+  background: var(--color-background-hover);
+  color: var(--color-text);
+}
+
+.tab.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}

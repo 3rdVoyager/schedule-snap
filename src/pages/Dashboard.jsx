@@ -20,16 +20,22 @@ function Dashboard() {
         <article className="dashboard-card">
           <h2>Manage your events</h2>
           <p>View and update the events you have created on this device.</p>
-          <Link to="/app/events" className="button button-primary-outline">
-            View Events
+          <Link
+            to="/app/events?tab=managed"
+            className="button button-primary-outline"
+          >
+            View Managed Events
           </Link>
         </article>
 
         <article className="dashboard-card">
           <h2>Review your responses</h2>
           <p>Return to availability responses you have submitted.</p>
-          <Link to="/app/responses" className="button button-primary-outline">
-            View Responses
+          <Link
+            to="/app/events?tab=joined"
+            className="button button-primary-outline"
+          >
+            View Joined Events
           </Link>
         </article>
       </section>
