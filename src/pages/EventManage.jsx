@@ -30,6 +30,10 @@ function EventManage() {
     return <ErrorState error={accessError} />;
   }
 
+  async function copyResponseCode() {
+    await navigator.clipboard.writeText(event.id);
+  }
+
   async function copyResponseLink() {
     const link = `${window.location.origin}/app/events/${event.id}/respond`;
     await navigator.clipboard.writeText(link);
@@ -123,16 +127,25 @@ function EventManage() {
           <div>
             <h2>Share this event</h2>
             <p>
-              Send this link to participants so they can respond to the event. Or copy the code below to share with participants.
+              Send this link to participants so they can respond to the event.
+              Or copy the code below to share with participants.
             </p>
             <code>{savedEvent.id}</code>
           </div>
-          <button
-            className="button button-primary-outline"
-            onClick={copyResponseLink}
-          >
-            Copy Link
-          </button>
+          <div className="event-share-buttons">
+            <button
+              className="button button-primary-outline"
+              onClick={copyResponseCode}
+            >
+              Copy Code
+            </button>
+            <button
+              className="button button-primary-outline"
+              onClick={copyResponseLink}
+            >
+              Copy Link
+            </button>
+          </div>
         </section>
 
         <section className="organizer-key" aria-label="Organizer key">
@@ -140,16 +153,19 @@ function EventManage() {
             <h2>Organizer key</h2>
             <p>
               <strong>Keep this key private.</strong> Anyone with it can manage
-              or delete this event.
+              or delete this event. Copy it if you need to share it with
+              someone, or manage an event on another device.
             </p>
             <code>{savedEvent.organizerKey}</code>
           </div>
-          <button
-            className="button button-secondary-outline"
-            onClick={copyOrganizerKey}
-          >
-            Copy Key
-          </button>
+          <div className="event-share-buttons">
+            <button
+              className="button button-secondary-outline"
+              onClick={copyOrganizerKey}
+            >
+              Copy Key
+            </button>
+          </div>
         </section>
       </div>
 

@@ -105,6 +105,17 @@
   margin-bottom: 0;
 }
 
+.event-share-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event-share-buttons .button {
+  margin-left: 0;
+}
+
 .manage-sharing {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
