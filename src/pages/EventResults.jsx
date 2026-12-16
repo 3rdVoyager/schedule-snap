@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
 import LoadingState from "../components/LoadingState.jsx";
+import EmptyState from "../components/EmptyState.jsx";
 import "../EventResults.css";
 
 function getSlotLevel(count, participantCount) {
@@ -71,85 +72,93 @@ function EventResults() {
           Back to Event Overview
         </Link>
       </div>
-      <section className="results-summary">
-        <h2>Best Dates and Times</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Date and Time</th>
-              <th scope="col">Percent Available</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Object.entries(slotLevels).map(([time, { level, percentage }]) =>
-              percentage >= 0.75 ? (
-                <tr key={time}>
-                  <td>{time}</td>
+      {event.responses.length > 0 ? (
+        <>
+          <section className="results-summary">
+            <h2>Best Dates and Times</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date and Time</th>
+                  <th scope="col">Percent Available</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(slotLevels).map(
+                  ([time, { level, percentage }]) =>
+                    percentage >= 0.75 ? (
+                      <tr key={time}>
+                        <td>{time}</td>
+                        <td>
+                          <span className={`percentage-badge level-${level}`}>
+                            {Math.round(percentage * 100)}%
+                          </span>
+                        </td>
+                      </tr>
+                    ) : null,
+                )}
+              </tbody>
+            </table>
+          </section>
+
+          <section className="results-dates-summary">
+            <h2>All Dates and Times</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Date and Time</th>
+                  <th scope="col">Percent Available</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(slotLevels).map(
+                  ([time, { level, percentage }]) => (
+                    <tr key={time}>
+                      <td>{time}</td>
+                      <td>
+                        <span className={`percentage-badge level-${level}`}>
+                          {Math.round(percentage * 100)}%
+                        </span>
+                      </td>
+                    </tr>
+                  ),
+                )}
+              </tbody>
+            </table>
+          </section>
+
+          <h2>Participant Responses ({event.responses.length})</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Participant</th>
+                <th scope="col">Available times</th>
+              </tr>
+            </thead>
+            <tbody>
+              {event.responses.map((response) => (
+                <tr key={response.name}>
+                  <th scope="row">{response.name}</th>
                   <td>
-                    <span className={`percentage-badge level-${level}`}>
-                      {Math.round(percentage * 100)}%
-                    </span>
+                    {response.times.map((time) => (
+                      <span
+                        key={time}
+                        className={`time-widget level-${slotLevels[time].level}`}
+                      >
+                        {time}
+                      </span>
+                    ))}
                   </td>
                 </tr>
-              ) : null,
-            )}
-          </tbody>
-        </table>
-      </section>
-
-      <section className="results-dates-summary">
-        <h2>All Dates and Times</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Date and Time</th>
-              <th scope="col">Percent Available</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Object.entries(slotLevels).map(([time, { level, percentage }]) => (
-              <tr key={time}>
-                <td>{time}</td>
-                <td>
-                  <span className={`percentage-badge level-${level}`}>
-                    {Math.round(percentage * 100)}%
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      <h2>Participant Responses ({event.responses.length})</h2>
-      {event.responses.length > 0 ? (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Participant</th>
-              <th scope="col">Available times</th>
-            </tr>
-          </thead>
-          <tbody>
-            {event.responses.map((response) => (
-              <tr key={response.name}>
-                <th scope="row">{response.name}</th>
-                <td>
-                  {response.times.map((time) => (
-                    <span
-                      key={time}
-                      className={`time-widget level-${slotLevels[time].level}`}
-                    >
-                      {time}
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              ))}
+            </tbody>
+          </table>
+        </>
       ) : (
-        <p>No responses yet.</p>
+        <EmptyState
+          title="No responses yet"
+          message="Share the event response link to start collecting availability."
+        />
       )}
     </main>
   );

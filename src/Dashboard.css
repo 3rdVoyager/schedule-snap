@@ -16,7 +16,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-bottom: 1.25rem;
-  max-width: 42rem;
 }
 
 .dashboard-card {

@@ -49,28 +49,6 @@
   margin: 0;
 }
 
-.no-responses {
-  max-width: 50rem;
-  margin: clamp(2rem, 10vh, 6rem) auto;
-  padding: clamp(2.5rem, 7vw, 4.5rem) 2rem;
-  border: 1px solid rgb(20 184 166 / 18%);
-  border-radius: calc(var(--radius) * 1.25);
-  background: var(--color-surface);
-  box-shadow: 0 1.5rem 4rem rgb(15 118 110 / 10%);
-  text-align: center;
-}
-
-.no-responses h1 {
-  margin: 0 0 0.5rem;
-}
-
-.no-responses p {
-  max-width: 30rem;
-  margin: 0 auto 1.5rem;
-  color: var(--color-muted);
-  line-height: 1.6;
-}
-
 @media (max-width: 46rem) {
   .saved-responses li {
     align-items: stretch;

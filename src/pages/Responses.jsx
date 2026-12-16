@@ -5,6 +5,7 @@ import { getEvent } from "../utils/api.js";
 import { loadResponses } from "../utils/storage.js";
 import ErrorState from "../components/ErrorState.jsx";
 import LoadingState from "../components/LoadingState.jsx";
+import EmptyState from "../components/EmptyState.jsx";
 
 async function fetchSavedResponses() {
   const savedResponses = loadResponses();
@@ -51,13 +52,13 @@ function Responses() {
 
   return (
     <main className="responses-page">
+      <div className="page-header">
+        <h1>Your Responses</h1>
+      </div>
       {responses.length > 0 ? (
         <section className="saved-responses">
-          <div className="page-header">
-            <h1>Your Responses</h1>
-          </div>
           <ul>
-            {responses.map(({ event, response, responseId }) => (
+            {responses.map(({ event, responseId }) => (
               <li key={`${event.id}-${responseId}`}>
                 <Link
                   className="saved-response-title"
@@ -66,15 +67,11 @@ function Responses() {
                   {event.title}
                 </Link>
                 <div className="saved-response-actions">
-                  <span>
-                    {response?.times?.length ?? 0} available{" "}
-                    {response?.times?.length === 1 ? "time" : "times"}
-                  </span>
                   <Link
                     to={`/app/events/${event.id}/respond`}
                     className="button button-small button-primary-outline"
                   >
-                    Open
+                    Respond
                   </Link>
                 </div>
               </li>
@@ -82,13 +79,12 @@ function Responses() {
           </ul>
         </section>
       ) : (
-        <section className="no-responses">
-          <h1>No responses yet</h1>
-          <p>Join an event and submit your availability to see it here.</p>
-          <Link to="/app" className="button button-primary">
-            Find an event
-          </Link>
-        </section>
+        <EmptyState
+          title="No responses yet"
+          message="Join an event and submit your availability to see it here."
+          actionLabel="Go to Dashboard"
+          actionTo="/app"
+        />
       )}
     </main>
   );
