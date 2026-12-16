@@ -54,6 +54,17 @@ function removeResponse(eventId) {
   );
 }
 
+function loadSettings() {
+  const storedSettings = localStorage.getItem("settings");
+  return storedSettings
+    ? { theme: "light", ...JSON.parse(storedSettings) }
+    : { theme: "light" };
+}
+
+function saveSettings(settings) {
+  localStorage.setItem("settings", JSON.stringify(settings));
+}
+
 export {
   loadEvents,
   loadEvent,
@@ -63,4 +74,6 @@ export {
   loadResponse,
   saveResponse,
   removeResponse,
+  loadSettings,
+  saveSettings,
 };

@@ -50,7 +50,7 @@
   padding: clamp(2.5rem, 7vw, 4.5rem) 2rem;
   border: 1px solid rgb(20 184 166 / 18%);
   border-radius: calc(var(--radius) * 1.25);
-  background: rgb(255 255 255 / 82%);
+  background: var(--color-surface);
   box-shadow: 0 1.5rem 4rem rgb(15 118 110 / 10%);
   text-align: center;
 }

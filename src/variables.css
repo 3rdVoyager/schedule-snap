@@ -21,3 +21,19 @@
   --background-gradient: linear-gradient(135deg, #e5f4f1, #f8fafc);
   --radius: 1rem;
 }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary-light: #123b37;
+  --color-primary-medium: #2f9f92;
+  --color-primary-dark: #72dfd2;
+  --color-accent-light: #3d3511;
+  --color-accent-dark: #f5d96a;
+  --color-text: #e5f3f1;
+  --color-muted: #a9bbb8;
+  --color-background: #101817;
+  --color-background-hover: #1b2c29;
+  --color-surface: #1b2725;
+  --color-border: #344542;
+  --background-gradient: linear-gradient(135deg, #19312e, #18211f);
+}

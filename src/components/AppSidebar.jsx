@@ -6,7 +6,7 @@ function AppSidebar() {
   return (
     <aside className="app-sidebar" aria-label="Application navigation">
       <div className="brand">
-        <Link to="/">
+        <Link to="/app">
           <img src="/favicon/logo.png" alt="Schedule Snap Logo" />
           <h1>
             <span className="text-primary">Schedule</span>
@@ -26,6 +26,9 @@ function AppSidebar() {
         </Link>
         <Link className="nav-link" to="/app/responses">
           Responses
+        </Link>
+        <Link className="nav-link settings-nav-link" to="/app/settings">
+          Settings
         </Link>
       </nav>
     </aside>

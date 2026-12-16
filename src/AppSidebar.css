@@ -16,7 +16,7 @@
   flex-direction: column;
   padding: 1.5rem 1rem;
   border-right: 1px solid var(--color-border);
-  background: rgb(255 255 255 / 88%);
+  background: var(--color-surface);
   box-shadow: 0.75rem 0 2rem rgb(15 118 110 / 5%);
   backdrop-filter: blur(1rem);
 }
@@ -29,6 +29,7 @@
 
 .app-sidebar .nav-links {
   width: 100%;
+  flex: 1;
   gap: 0.5rem;
   flex-direction: column;
   align-items: stretch;
@@ -40,6 +41,10 @@
   border: 2px solid var(--color-border);
   border-radius: 0.5rem;
   padding: 0.7rem 1rem;
+}
+
+.app-sidebar .settings-nav-link {
+  margin-top: auto;
 }
 
 .app-sidebar .button {
@@ -75,6 +80,10 @@
     width: auto;
     flex-direction: row;
     align-items: center;
+  }
+
+  .app-sidebar .settings-nav-link {
+    margin-top: 0;
   }
 
   .app-sidebar .button {
