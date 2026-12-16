@@ -11,6 +11,8 @@
   --color-accent-dark: #b48a0a;
   --color-accent-hover: #dfb40a;
   --color-accent-light: #fefce8;
+  --color-danger: #dc2626;
+  --color-danger-light: #fef2f2;
 
   --color-text: #1f2937;
   --color-muted: #5b6470;
@@ -35,5 +37,7 @@
   --color-background-hover: #1b2c29;
   --color-surface: #1b2725;
   --color-border: #344542;
+  --color-danger: #f87171;
+  --color-danger-light: #3b1717;
   --background-gradient: linear-gradient(135deg, #19312e, #18211f);
 }

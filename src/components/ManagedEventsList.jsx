@@ -94,7 +94,7 @@ function ManagedEventsList() {
               </Link>
               <button
                 onClick={() => onDeleteEvent(event.id)}
-                className="button button-small button-secondary-outline"
+                className="button button-small button-danger-outline"
               >
                 Delete
               </button>

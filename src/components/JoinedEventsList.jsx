@@ -48,7 +48,6 @@ function JoinedEventsList() {
     }
 
     try {
-      const savedEvent = loadEvents().find((event) => event.id === eventId);
       removeEvent(eventId);
       setEvents(await fetchJoinedEvents());
     } catch (error) {
@@ -96,7 +95,7 @@ function JoinedEventsList() {
               </Link>
               <button
                 onClick={() => onRemoveEvent(event.id)}
-                className="button button-small button-secondary-outline"
+                className="button button-small button-danger-outline"
               >
                 Remove
               </button>

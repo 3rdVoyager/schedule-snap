@@ -1,17 +1,21 @@
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { useState } from "react";
 import "../EventOverview.css";
-import { loadEvent } from "../utils/storage.js";
+import { loadEvent, removeEvent } from "../utils/storage.js";
+import { deleteEvent as deleteEventRequest } from "../utils/api.js";
 import ErrorState from "../components/ErrorState.jsx";
 import useEvent from "../hooks/useEvent.js";
 import LoadingState from "../components/LoadingState.jsx";
 
 function EventManage() {
   const { eventId } = useParams();
-  const { event, error, loading } = useEvent(eventId);
+  const navigate = useNavigate();
+  const { event, error: eventError, loading } = useEvent(eventId);
+  const [actionError, setActionError] = useState(null);
   const savedEvent = loadEvent(eventId);
 
-  if (error) {
-    return <ErrorState error={error} />;
+  if (eventError || actionError) {
+    return <ErrorState error={eventError || actionError} />;
   }
 
   if (loading) {
@@ -31,6 +35,19 @@ function EventManage() {
     await navigator.clipboard.writeText(link);
   }
 
+  async function onDeleteEvent() {
+    if (!window.confirm("Delete this event?")) {
+      return;
+    }
+    try {
+      await deleteEventRequest(event.id, savedEvent.organizerKey);
+    } catch (error) {
+      setActionError(error);
+    }
+    removeEvent(event.id);
+    navigate("/app/events?tab=managed");
+  }
+
   return (
     <main className="event-overview">
       <div className="event-overview-header">
@@ -43,16 +60,6 @@ function EventManage() {
       </div>
 
       <div className="event-overview-meta">
-        <div className="event-overview-header-dates">
-          <p className="event-overview-header-date">
-            <strong>Created at:</strong>{" "}
-            {new Date(event.createdAt).toLocaleString()}
-          </p>
-          <p className="event-overview-header-date">
-            <strong>Updated at:</strong>{" "}
-            {new Date(event.updatedAt).toLocaleString()}
-          </p>
-        </div>
         <p>{event.description || "No description provided."}</p>
       </div>
 
@@ -114,11 +121,21 @@ function EventManage() {
             Send this link to participants so they can respond to the event.
           </p>
         </div>
-        <button
-          className="button button-primary"
-          onClick={copyResponseLink}
-        >
+        <button className="button button-primary" onClick={copyResponseLink}>
           Copy Link
+        </button>
+      </section>
+
+      <section className="danger-zone">
+        <div>
+          <h2>Danger Zone</h2>
+          <p>
+            Delete this event and all associated data. You will not be able to
+            recover it, and all responses and event data will be lost.
+          </p>
+        </div>
+        <button className="button button-danger" onClick={onDeleteEvent}>
+          Delete Event
         </button>
       </section>
     </main>

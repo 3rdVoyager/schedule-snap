@@ -16,6 +16,14 @@ function EventOverview() {
     return <LoadingState message="Loading event..." />;
   }
 
+  async function onRemoveEvent() {
+    if (!window.confirm("Remove this event?")) {
+      return;
+    }
+    removeEvent(event.id);
+    navigate("/app/events?tab=joined");
+  }
+
   return (
     <main className="event-overview">
       <div className="event-overview-header">
@@ -78,6 +86,14 @@ function EventOverview() {
             View Results
           </Link>
         </div>
+      </section>
+
+      <section className="remove-event">
+        <h2>Remove Event</h2>
+        <p>Remove this event from your list of joined events.</p>
+        <button className="button button-danger" onClick={onRemoveEvent}>
+          Remove Event
+        </button>
       </section>
     </main>
   );

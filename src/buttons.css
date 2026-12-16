@@ -96,3 +96,34 @@ button {
   color: white;
   transform: scale(0.98);
 }
+
+.button-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.button-danger:hover {
+  filter: brightness(0.9);
+}
+
+.button-danger:active {
+  filter: brightness(0.9);
+  transform: scale(0.98);
+}
+
+.button-danger-outline {
+  background: transparent;
+  color: var(--color-danger);
+  border: 2px solid var(--color-danger);
+}
+
+.button-danger-outline:hover {
+  background: var(--color-danger);
+  color: white;
+}
+
+.button-danger-outline:active {
+  background: var(--color-danger);
+  color: white;
+  transform: scale(0.98);
+}
