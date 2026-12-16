@@ -2,6 +2,33 @@
   --app-sidebar-width: clamp(15rem, 20vw, 20rem);
 }
 
+.sidebar-toggle,
+.sidebar-close {
+  display: none;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.sidebar-toggle:hover,
+.sidebar-close:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  transform: scale(1.05);
+}
+
+.sidebar-toggle:active,
+.sidebar-close:active {
+  transform: scale(0.96);
+}
+
 .app-content {
   min-height: 100vh;
   margin-left: var(--app-sidebar-width);
@@ -90,48 +117,84 @@
     margin-left: 0;
   }
 
+  .sidebar-toggle {
+    position: fixed;
+    z-index: 20;
+    top: 0.75rem;
+    right: 1rem;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: 0 0.25rem 1rem rgb(15 118 110 / 12%);
+  }
+
+  .sidebar-toggle[aria-expanded="true"] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .app-sidebar {
-    position: static;
-    width: auto;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    width: 100%;
+    min-height: 100vh;
+    transform: translateX(-100%);
+    visibility: hidden;
+    overflow-y: auto;
+    transition:
+      transform 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
   }
 
   .app-sidebar .brand {
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .app-sidebar .nav-links {
-    width: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
+    width: 100%;
+    gap: 2rem;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .app-sidebar .nav-link-group {
-    width: auto;
-    flex-direction: row;
-    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .app-sidebar .nav-links > .nav-link-group:last-child {
-    margin-top: 0;
-  }
-
-  .app-sidebar .settings-nav-link {
-    margin-top: 0;
+    margin-top: auto;
   }
 
   .app-sidebar .button {
-    width: auto;
-    margin-top: 0;
-    align-self: center;
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .sidebar-close {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-primary);
   }
 }

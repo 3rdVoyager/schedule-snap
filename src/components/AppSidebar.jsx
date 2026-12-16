@@ -1,20 +1,50 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import "../Navigation.css";
 import "../AppSidebar.css";
 
 function AppSidebar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <aside className="app-sidebar" aria-label="Application navigation">
+    <>
+      <button
+        className="sidebar-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded={isOpen}
+        aria-controls="app-navigation"
+        onClick={() => setIsOpen(true)}
+      >
+        <span className="material-symbols-outlined" aria-hidden="true">
+          menu
+        </span>
+      </button>
+      <aside
+        className={`app-sidebar${isOpen ? " is-open" : ""}`}
+        id="app-navigation"
+        aria-label="Application navigation"
+      >
       <div className="brand">
-        <Link to="/app">
+        <Link to="/app" onClick={() => setIsOpen(false)}>
           <img src="/favicon/logo.png" alt="Schedule Snap Logo" />
           <h1>
             <span className="text-primary">Schedule</span>
             <span className="text-accent">Snap</span>
           </h1>
         </Link>
+        <button
+          className="sidebar-close"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsOpen(false)}
+        >
+          <span className="material-symbols-outlined" aria-hidden="true">
+            close
+          </span>
+        </button>
       </div>
-      <nav className="nav-links">
+      <nav className="nav-links" onClick={() => setIsOpen(false)}>
         <div className="nav-link-group">
           <Link className="button button-primary" to="/app/events/new">
             <span className="material-symbols-outlined" aria-hidden="true">
@@ -56,7 +86,8 @@ function AppSidebar() {
           </NavLink>
         </div>
       </nav>
-    </aside>
+      </aside>
+    </>
   );
 }
 
