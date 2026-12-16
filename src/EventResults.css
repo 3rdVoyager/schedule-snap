@@ -40,5 +40,44 @@
 
 .level-100-percent {
   background: var(--color-accent);
+  color: white;
+}
+
+[data-theme="dark"] .level-0-percent,
+[data-theme="dark"] .level-20-percent,
+[data-theme="dark"] .level-40-percent,
+[data-theme="dark"] .level-60-percent,
+[data-theme="dark"] .level-80-percent,
+[data-theme="dark"] .level-100-percent {
+  background: transparent;
+}
+
+[data-theme="dark"] .level-0-percent {
+  border: 1px solid var(--color-border);
   color: var(--color-text);
+}
+
+[data-theme="dark"] .level-20-percent {
+  border: 2px solid var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+[data-theme="dark"] .level-40-percent {
+  border: 2px solid var(--color-primary-medium);
+  color: var(--color-primary-medium);
+}
+
+[data-theme="dark"] .level-60-percent {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .level-80-percent {
+  border: 2px solid var(--color-primary-dark);
+  color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .level-100-percent {
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
 }
