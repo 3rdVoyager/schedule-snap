@@ -39,6 +39,15 @@ async function main() {
   console.log("POST /api/events created", eventId);
 
   console.log(
+    "GET /api/events/managed",
+    await request("/api/events/managed", {
+      headers: {
+        Authorization: `Bearer ${created.organizerKey}`,
+      },
+    }),
+  );
+
+  console.log(
     "PATCH /api/events/:id",
     await request(`/api/events/${eventId}`, {
       method: "PATCH",

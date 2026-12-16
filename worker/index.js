@@ -137,6 +137,38 @@ export default {
       request.method === "GET" &&
       pathParts[0] === "api" &&
       pathParts[1] === "events" &&
+      pathParts[2] === "managed" &&
+      pathParts.length === 3
+    ) {
+      const authorization = request.headers.get("Authorization");
+      const organizerKey = authorization?.startsWith("Bearer ")
+        ? authorization.slice(7).trim()
+        : "";
+
+      if (!organizerKey) {
+        return createJson(
+          { error: "Organizer authorization is required" },
+          { status: 401 },
+        );
+      }
+
+      const event = await env.DB.prepare(
+        "SELECT * FROM events WHERE organizer_key = ? LIMIT 1",
+      )
+        .bind(organizerKey)
+        .first();
+
+      if (!event) {
+        return createJson({ error: "Managed event not found" }, { status: 404 });
+      }
+
+      return createJson(eventFromRow(event));
+    }
+
+    if (
+      request.method === "GET" &&
+      pathParts[0] === "api" &&
+      pathParts[1] === "events" &&
       pathParts[2] &&
       pathParts.length === 3
     ) {
