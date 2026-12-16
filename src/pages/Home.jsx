@@ -23,39 +23,39 @@ function Home() {
             </div>
           </div>
           <figure className="screenshot-frame">
-            <div className="screenshot-placeholder" aria-hidden="true">
-              Screenshot — Manage view with recommendations
-            </div>
+            <img
+              src="/assets/Manage.png"
+              alt="Schedule Snap event management page with sharing and organizer controls"
+            />
             <figcaption>
-              Organizer dashboard showing ranked time recommendations.
+              Organizer dashboard.
             </figcaption>
           </figure>
         </section>
 
         <section className="content-section">
           <h2>See it in the product</h2>
-          <p className="section-intro">
-            Create, respond, and decide — one link-based flow for every group
-            meeting.
-          </p>
           <div className="screenshot-row">
             <figure className="screenshot-frame">
-              <div className="screenshot-placeholder" aria-hidden="true">
-                Screenshot — Create event &amp; windows
-              </div>
-              <figcaption>Create — scheduling windows</figcaption>
+              <img
+                src="/assets/Create.png"
+                alt="Schedule Snap create event form"
+              />
+              <figcaption>Create</figcaption>
             </figure>
             <figure className="screenshot-frame">
-              <div className="screenshot-placeholder" aria-hidden="true">
-                Screenshot — Respond with preferences
-              </div>
-              <figcaption>Respond — availability &amp; ranking</figcaption>
+              <img
+                src="/assets/Respond.png"
+                alt="Schedule Snap event response availability grid"
+              />
+              <figcaption>Respond</figcaption>
             </figure>
             <figure className="screenshot-frame">
-              <div className="screenshot-placeholder" aria-hidden="true">
-                Screenshot — Recommendations &amp; results
-              </div>
-              <figcaption>Decide — ranked recommendations</figcaption>
+              <img
+                src="/assets/Results.png"
+                alt="Schedule Snap event results with ranked availability"
+              />
+              <figcaption>Results</figcaption>
             </figure>
           </div>
         </section>

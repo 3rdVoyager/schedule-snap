@@ -42,6 +42,12 @@
   overflow: hidden;
 }
 
+.screenshot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .screenshot-placeholder {
   display: grid;
   min-height: 15rem;
@@ -58,8 +64,11 @@
 }
 
 .screenshot-frame figcaption {
+  position: relative;
+  z-index: 1;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
   color: var(--color-muted);
   font-size: 0.9rem;
 }
