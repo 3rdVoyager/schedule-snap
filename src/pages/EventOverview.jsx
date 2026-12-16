@@ -21,21 +21,24 @@ function EventOverview() {
       <div className="event-overview-header">
         <div>
           <h1>{event.title}</h1>
-          <div className="event-overview-header-dates">
-            <p className="event-overview-header-date">
-              <strong>Created at:</strong>{" "}
-              {new Date(event.createdAt).toLocaleString()}
-            </p>
-            <p className="event-overview-header-date">
-              <strong>Updated at:</strong>{" "}
-              {new Date(event.updatedAt).toLocaleString()}
-            </p>
-          </div>
-          <p>{event.description || "No description provided."}</p>
         </div>
         <Link className="button button-secondary" to="/app/events">
           All Events
         </Link>
+      </div>
+
+      <div className="event-overview-meta">
+        <div className="event-overview-header-dates">
+          <p className="event-overview-header-date">
+            <strong>Created at:</strong>{" "}
+            {new Date(event.createdAt).toLocaleString()}
+          </p>
+          <p className="event-overview-header-date">
+            <strong>Updated at:</strong>{" "}
+            {new Date(event.updatedAt).toLocaleString()}
+          </p>
+        </div>
+        <p>{event.description || "No description provided."}</p>
       </div>
 
       <section className="event-details" aria-label="Event details">
