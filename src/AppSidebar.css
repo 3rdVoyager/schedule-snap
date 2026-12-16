@@ -28,11 +28,23 @@
 }
 
 .app-sidebar .nav-links {
+  display: flex;
   width: 100%;
   flex: 1;
-  gap: 0.5rem;
+  gap: 2rem;
   flex-direction: column;
   align-items: stretch;
+}
+
+.app-sidebar .nav-link-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.app-sidebar .nav-links > .nav-link-group:last-child {
+  margin-top: auto;
 }
 
 .app-sidebar .nav-link {
@@ -60,7 +72,7 @@
 }
 
 .app-sidebar .settings-nav-link {
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .app-sidebar .button {
@@ -69,7 +81,7 @@
   justify-content: center;
   gap: 0.6rem;
   width: 100%;
-  margin-top: 0.75rem;
+  margin-top: 0;
   align-self: stretch;
 }
 
@@ -100,6 +112,17 @@
     width: auto;
     flex-direction: row;
     align-items: center;
+    gap: 1rem;
+  }
+
+  .app-sidebar .nav-link-group {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .app-sidebar .nav-links > .nav-link-group:last-child {
+    margin-top: 0;
   }
 
   .app-sidebar .settings-nav-link {

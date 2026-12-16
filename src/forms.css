@@ -52,3 +52,36 @@
   margin: 0;
   color: var(--color-danger);
 }
+
+.join-event-page {
+  max-width: 64rem;
+}
+
+.join-event-page > header p {
+  margin-bottom: 2rem;
+}
+
+.join-event-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.join-event-forms .form-card {
+  max-width: none;
+}
+
+.join-event-forms h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.join-event-forms .form-card > p {
+  margin: 0;
+}
+
+@media (max-width: 46rem) {
+  .join-event-forms {
+    grid-template-columns: 1fr;
+  }
+}
