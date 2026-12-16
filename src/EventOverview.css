@@ -77,9 +77,20 @@
   margin-bottom: 1rem;
 }
 
+.event-actions div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
 .event-actions h2,
 .event-share h2 {
   margin-top: 0;
+}
+
+.event-actions .button {
+  margin-left: 0;
 }
 
 .event-share {
