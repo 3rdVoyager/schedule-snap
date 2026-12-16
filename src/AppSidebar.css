@@ -36,7 +36,9 @@
 }
 
 .app-sidebar .nav-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   align-self: stretch;
   border: 2px solid var(--color-border);
   border-radius: 0.5rem;
@@ -48,6 +50,10 @@
 }
 
 .app-sidebar .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   width: 100%;
   margin-top: 0.75rem;
   align-self: stretch;

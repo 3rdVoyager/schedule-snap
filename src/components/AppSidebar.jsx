@@ -16,18 +16,33 @@ function AppSidebar() {
       </div>
       <nav className="nav-links">
         <Link className="button button-primary" to="/app/events/new">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            add_circle
+          </span>
           Create Event
         </Link>
         <Link className="nav-link" to="/app">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            dashboard
+          </span>
           Dashboard
         </Link>
         <Link className="nav-link" to="/app/events">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            event
+          </span>
           Events
         </Link>
         <Link className="nav-link" to="/app/responses">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            forum
+          </span>
           Responses
         </Link>
         <Link className="nav-link settings-nav-link" to="/app/settings">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            settings
+          </span>
           Settings
         </Link>
       </nav>

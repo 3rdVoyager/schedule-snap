@@ -36,3 +36,13 @@
 .nav-link:hover {
   background: var(--color-background-hover);
 }
+
+.material-symbols-outlined {
+  font-size: 1.25rem;
+  line-height: 1;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
